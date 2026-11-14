@@ -1,0 +1,245 @@
+<body>
+    <div id="content">
+        
+
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>父母性别测试神器</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "微软雅黑", sans-serif;
+        }
+        body {
+            background-color: #f5f7fa;
+            padding: 50px 20px;
+        }
+        .container {
+            max-width: 500px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 40px 30px;
+            border-radius: 15px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+        }
+        h1 {
+            text-align: center;
+            color: #ff6700;
+            margin-bottom: 35px;
+            font-size: 28px;
+        }
+        .question {
+            margin: 25px 0;
+            font-size: 17px;
+            color: #333;
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+        .question.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .radio-box {
+            margin-top: 10px;
+        }
+        .radio-box label {
+            margin-right: 25px;
+            cursor: pointer;
+            padding: 8px 15px;
+            border-radius: 5px;
+            transition: background 0.3s;
+        }
+        .radio-box label:hover {
+            background-color: #f0f0f0;
+        }
+        button {
+            width: 100%;
+            height: 45px;
+            background: #ff6700;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 18px;
+            cursor: pointer;
+            margin-top: 20px;
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+        button:hover {
+            background: #e55a00;
+        }
+        .loading {
+            margin-top: 30px;
+            text-align: center;
+            display: none;
+        }
+        .loading-text {
+            font-size: 18px;
+            color: #333;
+            margin-bottom: 15px;
+            min-height: 25px;
+        }
+        .loading-bar {
+            width: 100%;
+            height: 8px;
+            background-color: #eee;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+        .loading-progress {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #ff6700, #ff9500);
+            border-radius: 4px;
+            transition: width 0.3s ease;
+        }
+        .result {
+            margin-top: 30px;
+            text-align: center;
+            font-size: 22px;
+            font-weight: bold;
+            color: #22c55e;
+            display: none;
+            animation: fadeIn 0.8s ease;
+        }
+    </style>
+
+
+    <div class="container">
+        <h1>父母性别测试神器</h1>
+        <form id="testForm">
+            <!-- 问题1 -->
+            <div class="question active" id="q1">
+                <p>1. 你想测试父亲还是母亲的性别？</p>
+                <div class="radio-box">
+                    <label><input type="radio" name="parent" value="father"> 父亲</label>
+                    <label><input type="radio" name="parent" value="mother"> 母亲</label>
+                </div>
+            </div>
+
+            <!-- 问题2 -->
+            <div class="question" id="q2">
+                <p>2. 你吃早饭了吗？</p>
+                <div class="radio-box">
+                    <label><input type="radio" name="breakfast" value="eat"> 吃了</label>
+                    <label><input type="radio" name="breakfast" value="no"> 没吃</label>
+                </div>
+            </div>
+
+            <!-- 问题3 -->
+            <div class="question" id="q3">
+                <p>3. 你吃中饭了吗？</p>
+                <div class="radio-box">
+                    <label><input type="radio" name="lunch" value="eat"> 吃了</label>
+                    <label><input type="radio" name="lunch" value="no"> 没吃</label>
+                </div>
+            </div>
+
+            <!-- 问题4 -->
+            <div class="question" id="q4">
+                <p>4. 你吃晚饭了吗？</p>
+                <div class="radio-box">
+                    <label><input type="radio" name="dinner" value="eat"> 吃了</label>
+                    <label><input type="radio" name="dinner" value="no"> 没吃</label>
+                </div>
+            </div>
+
+            <button type="submit" id="submitBtn">开始超级计算</button>
+        </form>
+
+        <!-- 装逼加载区域 -->
+        <div class="loading" id="loadingBox">
+            <div class="loading-text" id="loadingText">正在初始化高级人工智能...</div>
+            <div class="loading-bar">
+                <div class="loading-progress" id="progressBar"></div>
+            </div>
+        </div>
+
+        <!-- 结果展示区域 -->
+        <div class="result" id="resultBox"></div>
+    </div>
+
+    <script>
+        // 题目依次显示逻辑
+        const questions = document.querySelectorAll('.question');
+        const submitBtn = document.getElementById('submitBtn');
+        
+        questions.forEach((question, index) => {
+            const radios = question.querySelectorAll('input[type="radio"]');
+            radios.forEach(radio => {
+                radio.addEventListener('change', () => {
+                    // 如果不是最后一题，显示下一题
+                    if(index < questions.length - 1) {
+                        setTimeout(() => {
+                            questions[index].classList.remove('active');
+                            questions[index + 1].classList.add('active');
+                        }, 300);
+                    } else {
+                        // 最后一题回答完，显示提交按钮
+                        setTimeout(() => {
+                            submitBtn.style.display = 'block';
+                        }, 300);
+                    }
+                });
+            });
+        });
+
+        // 提交表单和装逼加载逻辑
+        const form = document.getElementById('testForm');
+        const loadingBox = document.getElementById('loadingBox');
+        const loadingText = document.getElementById('loadingText');
+        const progressBar = document.getElementById('progressBar');
+        const resultBox = document.getElementById('resultBox');
+
+        form.addEventListener('submit', function(e){
+            e.preventDefault();
+            
+            // 隐藏表单，显示加载
+            form.style.display = 'none';
+            loadingBox.style.display = 'block';
+            
+            // 装逼文字和进度条配置
+            const loadingSteps = [
+                { text: "正在初始化高级人工智能...", progress: 10 },
+                { text: "量子纠缠态数据同步中...", progress: 25 },
+                { text: "多维度性别特征提取...", progress: 40 },
+                { text: "调用全球父母数据库比对...", progress: 55 },
+                { text: "神经网络深度学习推理中...", progress: 70 },
+                { text: "量子计算机最终验证...", progress: 85 },
+                { text: "生成最终测试结果...", progress: 100 }
+            ];
+
+            // 依次显示每个加载步骤
+            let currentStep = 0;
+            const interval = setInterval(() => {
+                if(currentStep < loadingSteps.length) {
+                    loadingText.innerText = loadingSteps[currentStep].text;
+                    progressBar.style.width = loadingSteps[currentStep].progress + '%';
+                    currentStep++;
+                } else {
+                    clearInterval(interval);
+                    
+                    // 加载完成，显示结果
+                    setTimeout(() => {
+                        loadingBox.style.display = 'none';
+                        let parent = document.querySelector('input[name="parent"]:checked').value;
+                        if(parent === 'father'){
+                            resultBox.innerText = "🎉 恭喜你！经过超级AI计算，你的父亲是男的！";
+                        }else{
+                            resultBox.innerText = "🎉 恭喜你！经过超级AI计算，你的母亲是女的！";
+                        }
+                        resultBox.style.display = "block";
+                    }, 800);
+                }
+            }, 600);
+        });
+    </script>
+
+
+    </div>

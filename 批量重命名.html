@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>批量重命名</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #ffffff;
+            color: #000000;
+            line-height: 1.6;
+        }
+        pre {
+            background-color: #f5f5f5;
+            padding: 15px;
+            border-radius: 5px;
+            overflow-x: auto;
+            font-family: 'SF Mono', Monaco, 'Cascadia Code', 'Roboto Mono', Consolas, 'Courier New', monospace;
+        }
+        code {
+            background-color: #f5f5f5;
+            padding: 2px 4px;
+            border-radius: 3px;
+            font-family: 'SF Mono', Monaco, 'Cascadia Code', 'Roboto Mono', Consolas, 'Courier New', monospace;
+        }
+        h1, h2, h3, h4, h5, h6 {
+            margin-top: 20px;
+            margin-bottom: 10px;
+        }
+        p {
+            margin-bottom: 15px;
+        }
+        ul, ol {
+            margin-bottom: 15px;
+            padding-left: 20px;
+        }
+        blockquote {
+            border-left: 4px solid #ddd;
+            margin: 0;
+            padding-left: 15px;
+            color: #666;
+        }
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            margin-bottom: 15px;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: left;
+        }
+        th {
+            background-color: #f5f5f5;
+        }
+    </style>
+</head>
+<body>
+    <div id="content">
+        <!DOCTYPE html>
+
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>文件批量重命名工具</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+    <style>
+        .drop-zone {
+            transition: all 0.3s ease;
+        }
+        .drop-zone.drag-over {
+            border-color: #3b82f6;
+            background-color: #eff6ff;
+            transform: scale(1.02);
+        }
+        .file-row {
+            transition: all 0.2s ease;
+        }
+        .file-row:hover {
+            background-color: #f8fafc;
+        }
+        .btn-primary {
+            transition: all 0.2s ease;
+        }
+        .btn-primary:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+        }
+        .btn-secondary {
+            transition: all 0.2s ease;
+        }
+        .btn-secondary:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(107, 114, 128, 0.2);
+        }
+        .fade-in {
+            animation: fadeIn 0.3s ease;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .toast {
+            animation: slideIn 0.3s ease, fadeOut 0.3s ease 2.7s;
+        }
+        @keyframes slideIn {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        @keyframes fadeOut {
+            from { opacity: 1; }
+            to { opacity: 0; }
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-slate-50 to-blue-50 min-h-screen">
+    <!-- Toast Container -->
+    <div id="toast-container" class="fixed top-4 right-4 z-50 space-y-2"></div>
+
+<div class="container mx-auto px-4 py-8 max-w-6xl">
+        <!-- Header -->
+        <div class="text-center mb-8">
+            <h1 class="text-3xl md:text-4xl font-bold text-slate-800 mb-2">
+                📁 文件批量重命名工具
+            </h1>
+            <p class="text-slate-500 text-lg">拖拽文件或点击上传，快速批量重命名</p>
+        </div>
+
+<!-- Upload Area -->
+
+<div id="drop-zone" class="drop-zone border-2 border-dashed border-slate-300 rounded-2xl p-8 md:p-12 text-center mb-8 bg-white cursor-pointer shadow-sm hover:shadow-md">
+            <div class="flex flex-col items-center">
+                <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mb-4">
+                    <svg class="w-8 h-8 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"></path>
+                    </svg>
+                </div>
+                <p class="text-slate-600 text-lg mb-2">拖拽文件到此处</p>
+                <p class="text-slate-400 text-sm mb-4">或者</p>
+                <button id="select-files-btn" class="btn-primary bg-blue-500 text-white px-6 py-2.5 rounded-lg font-medium hover:bg-blue-600">
+                    点击选择文件
+                </button>
+                <input type="file" id="file-input" multiple class="hidden">
+            </div>
+        </div>
+
+<!-- Rename Rules Panel -->
+
+<div id="rules-panel" class="bg-white rounded-2xl p-6 mb-8 shadow-sm hidden">
+            <h2 class="text-lg font-semibold text-slate-800 mb-4 flex items-center">
+                <svg class="w-5 h-5 mr-2 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"></path>
+                </svg>
+                批量重命名规则
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                <div>
+                    <label class="block text-sm font-medium text-slate-600 mb-1">前缀</label>
+                    <input type="text" id="prefix-input" placeholder="例如: photo_" class="w-full px-3 py-2 border border-slate-200 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-slate-600 mb-1">后缀</label>
+                    <input type="text" id="suffix-input" placeholder="例如: _final" class="w-full px-3 py-2 border border-slate-200 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-slate-600 mb-1">序号起始值</label>
+                    <input type="number" id="start-index" value="1" min="0" class="w-full px-3 py-2 border border-slate-200 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-slate-600 mb-1">序号位数</label>
+                    <select id="index-digits" class="w-full px-3 py-2 border border-slate-200 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none">
+                        <option value="1">1位 (1, 2, 3)</option>
+                        <option value="2" selected>2位 (01, 02, 03)</option>
+                        <option value="3">3位 (001, 002, 003)</option>
+                        <option value="4">4位 (0001, 0002, 0003)</option>
+                    </select>
+                </div>
+            </div>
+            <div class="mt-4 flex flex-wrap gap-3">
+                <button id="apply-rules-btn" class="btn-primary bg-blue-500 text-white px-5 py-2 rounded-lg font-medium hover:bg-blue-600">
+                    应用规则到所有文件
+                </button>
+                <button id="reset-rules-btn" class="btn-secondary bg-slate-100 text-slate-600 px-5 py-2 rounded-lg font-medium hover:bg-slate-200">
+                    重置规则
+                </button>
+            </div>
+        </div>
+
+<!-- File List -->
+
+<div id="file-list-panel" class="bg-white rounded-2xl shadow-sm overflow-hidden mb-8 hidden">
+            <div class="p-6 border-b border-slate-100">
+                <div class="flex items-center justify-between">
+                    <h2 class="text-lg font-semibold text-slate-800 flex items-center">
+                        <svg class="w-5 h-5 mr-2 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                        </svg>
+                        文件列表
+                        <span id="file-count" class="ml-2 bg-blue-100 text-blue-600 text-sm px-2 py-0.5 rounded-full">0</span>
+                    </h2>
+                    <button id="clear-all-btn" class="text-red-500 hover:text-red-600 text-sm font-medium flex items-center">
+                        <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
+                        </svg>
+                        清空全部
+                    </button>
+                </div>
+            </div>
+            <div class="overflow-x-auto">
+                <table class="w-full">
+                    <thead class="bg-slate-50">
+                        <tr>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-slate-500 uppercase tracking-wider">序号</th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-slate-500 uppercase tracking-wider">原文件名</th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-slate-500 uppercase tracking-wider">新文件名</th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-slate-500 uppercase tracking-wider">大小</th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-slate-500 uppercase tracking-wider">操作</th>
+                        </tr>
+                    </thead>
+                    <tbody id="file-list" class="divide-y divide-slate-100">
+                        <!-- File rows will be inserted here -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+<!-- Export Buttons -->
+
+<div id="export-panel" class="bg-white rounded-2xl p-6 shadow-sm hidden">
+            <h2 class="text-lg font-semibold text-slate-800 mb-4 flex items-center">
+                <svg class="w-5 h-5 mr-2 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
+                </svg>
+                导出文件
+            </h2>
+            <div class="flex flex-wrap gap-4">
+                <button id="export-individual-btn" class="btn-primary flex-1 min-w-[200px] bg-blue-500 text-white px-6 py-3 rounded-xl font-medium hover:bg-blue-600 flex items-center justify-center">
+                    <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
+                    </svg>
+                    单独下载所有文件
+                </button>
+                <button id="export-zip-btn" class="btn-primary flex-1 min-w-[200px] bg-emerald-500 text-white px-6 py-3 rounded-xl font-medium hover:bg-emerald-600 flex items-center justify-center">
+                    <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4"></path>
+                    </svg>
+                    ZIP打包下载
+                </button>
+            </div>
+            <p class="text-slate-400 text-sm mt-3 text-center">文件下载由浏览器自带下载对话框处理</p>
+        </div>
+
+<!-- Empty State -->
+
+<div id="empty-state" class="text-center py-12">
+            <div class="w-24 h-24 bg-slate-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                <svg class="w-12 h-12 text-slate-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 13h6m-3-3v6m5 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                </svg>
+            </div>
+            <p class="text-slate-400">还没有上传文件，开始上传吧！</p>
+        </div>
+    </div>
+
+<script>
+        // Global state
+        let files = [];
+        let fileIdCounter = 0;
+
+        // DOM Elements
+        const dropZone = document.getElementById('drop-zone');
+        const fileInput = document.getElementById('file-input');
+        const selectFilesBtn = document.getElementById('select-files-btn');
+        const rulesPanel = document.getElementById('rules-panel');
+        const fileListPanel = document.getElementById('file-list-panel');
+        const exportPanel = document.getElementById('export-panel');
+        const emptyState = document.getElementById('empty-state');
+        const fileList = document.getElementById('file-list');
+        const fileCount = document.getElementById('file-count');
+        const prefixInput = document.getElementById('prefix-input');
+        const suffixInput = document.getElementById('suffix-input');
+        const startIndex = document.getElementById('start-index');
+        const indexDigits = document.getElementById('index-digits');
+        const applyRulesBtn = document.getElementById('apply-rules-btn');
+        const resetRulesBtn = document.getElementById('reset-rules-btn');
+        const clearAllBtn = document.getElementById('clear-all-btn');
+        const exportIndividualBtn = document.getElementById('export-individual-btn');
+        const exportZipBtn = document.getElementById('export-zip-btn');
+        const toastContainer = document.getElementById('toast-container');
+
+        // Toast notification
+        function showToast(message, type = 'success') {
+            const toast = document.createElement('div');
+            const bgColor = type === 'success' ? 'bg-emerald-500' : type === 'error' ? 'bg-red-500' : 'bg-blue-500';
+            toast.className = `toast ${bgColor} text-white px-4 py-3 rounded-lg shadow-lg flex items-center`;
+            toast.innerHTML = `
+                <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    ${type === 'success' 
+                        ? '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>'
+                        : type === 'error'
+                        ? '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>'
+                        : '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>'
+                    }
+                </svg>
+                ${message}
+            `;
+            toastContainer.appendChild(toast);
+            setTimeout(() => toast.remove(), 3000);
+        }
+
+        // Format file size
+        function formatFileSize(bytes) {
+            if (bytes === 0) return '0 Bytes';
+            const k = 1024;
+            const sizes = ['Bytes', 'KB', 'MB', 'GB'];
+            const i = Math.floor(Math.log(bytes) / Math.log(k));
+            return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+        }
+
+        // Get file extension
+        function getFileExtension(filename) {
+            const lastDot = filename.lastIndexOf('.');
+            return lastDot !== -1 ? filename.substring(lastDot) : '';
+        }
+
+        // Get filename without extension
+        function getFileNameWithoutExtension(filename) {
+            const lastDot = filename.lastIndexOf('.');
+            return lastDot !== -1 ? filename.substring(0, lastDot) : filename;
+        }
+
+        // Update UI visibility
+        function updateUIVisibility() {
+            const hasFiles = files.length > 0;
+            rulesPanel.classList.toggle('hidden', !hasFiles);
+            rulesPanel.classList.toggle('fade-in', hasFiles);
+            fileListPanel.classList.toggle('hidden', !hasFiles);
+            fileListPanel.classList.toggle('fade-in', hasFiles);
+            exportPanel.classList.toggle('hidden', !hasFiles);
+            exportPanel.classList.toggle('fade-in', hasFiles);
+            emptyState.classList.toggle('hidden', hasFiles);
+            fileCount.textContent = files.length;
+        }
+
+        // Render file list
+        function renderFileList() {
+            fileList.innerHTML = '';
+            files.forEach((file, index) => {
+                const row = document.createElement('tr');
+                row.className = 'file-row';
+                row.innerHTML = `
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-slate-500">${index + 1}</td>
+                    <td class="px-6 py-4 whitespace-nowrap">
+                        <div class="text-sm text-slate-600 truncate max-w-[200px]" title="${file.originalName}">${file.originalName}</div>
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap">
+                        <input type="text" 
+                               value="${file.newName}" 
+                               data-id="${file.id}"
+                               class="filename-input w-full px-3 py-1.5 text-sm border border-slate-200 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none"
+                        >
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-slate-500">${formatFileSize(file.size)}</td>
+                    <td class="px-6 py-4 whitespace-nowrap">
+                        <button class="delete-file-btn text-red-400 hover:text-red-500 p-1" data-id="${file.id}">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
+                            </svg>
+                        </button>
+                    </td>
+                `;
+                fileList.appendChild(row);
+            });
+
+            // Add event listeners to filename inputs
+            document.querySelectorAll('.filename-input').forEach(input => {
+                input.addEventListener('change', (e) => {
+                    const id = parseInt(e.target.dataset.id);
+                    const file = files.find(f => f.id === id);
+                    if (file) {
+                        file.newName = e.target.value;
+                    }
+                });
+            });
+
+            // Add event listeners to delete buttons
+            document.querySelectorAll('.delete-file-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    const id = parseInt(e.currentTarget.dataset.id);
+                    files = files.filter(f => f.id !== id);
+                    renderFileList();
+                    updateUIVisibility();
+                    showToast('文件已移除');
+                });
+            });
+        }
+
+        // Add files
+        function addFiles(newFiles) {
+            for (const file of newFiles) {
+                // Check for duplicate
+                const exists = files.some(f => f.originalName === file.name && f.size === file.size);
+                if (!exists) {
+                    files.push({
+                        id: fileIdCounter++,
+                        file: file,
+                        originalName: file.name,
+                        newName: file.name,
+                        size: file.size,
+                        type: file.type
+                    });
+                }
+            }
+            renderFileList();
+            updateUIVisibility();
+            showToast(`已添加 ${newFiles.length} 个文件`);
+        }
+
+        // Apply rename rules
+        function applyRenameRules() {
+            if (files.length === 0) return;
+
+            const prefix = prefixInput.value || '';
+            const suffix = suffixInput.value || '';
+            const start = parseInt(startIndex.value) || 1;
+            const digits = parseInt(indexDigits.value) || 2;
+
+            files.forEach((file, index) => {
+                const ext = getFileExtension(file.originalName);
+                const baseName = getFileNameWithoutExtension(file.originalName);
+                const number = (start + index).toString().padStart(digits, '0');
+                file.newName = `${prefix}${number}${suffix}${ext}`;
+            });
+
+            renderFileList();
+            showToast('规则已应用到所有文件');
+        }
+
+        // Reset rules
+        function resetRules() {
+            prefixInput.value = '';
+            suffixInput.value = '';
+            startIndex.value = 1;
+            indexDigits.value = 2;
+            
+            files.forEach(file => {
+                file.newName = file.originalName;
+            });
+            
+            renderFileList();
+            showToast('规则已重置');
+        }
+
+        // Export individual files
+        function exportIndividualFiles() {
+            if (files.length === 0) {
+                showToast('没有文件可导出', 'info');
+                return;
+            }
+
+            files.forEach((file, index) => {
+                // Use setTimeout to avoid browser blocking multiple downloads
+                setTimeout(() => {
+                    const url = URL.createObjectURL(file.file);
+                    const a = document.createElement('a');
+                    a.href = url;
+                    a.download = file.newName;
+                    document.body.appendChild(a);
+                    a.click();
+                    document.body.removeChild(a);
+                    URL.revokeObjectURL(url);
+                }, index * 150);
+            });
+
+            showToast(`开始下载 ${files.length} 个文件`);
+        }
+
+        // Export as ZIP
+        async function exportAsZip() {
+            if (files.length === 0) {
+                showToast('没有文件可导出', 'info');
+                return;
+            }
+
+            showToast('正在生成ZIP文件...', 'info');
+
+            try {
+                const zip = new JSZip();
+                
+                files.forEach(file => {
+                    zip.file(file.newName, file.file);
+                });
+
+                const content = await zip.generateAsync({ type: 'blob' });
+                const url = URL.createObjectURL(content);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'renamed_files.zip';
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+
+                showToast('ZIP文件下载已开始');
+            } catch (error) {
+                showToast('ZIP打包失败', 'error');
+                console.error('ZIP error:', error);
+            }
+        }
+
+        // Event Listeners
+        selectFilesBtn.addEventListener('click', () => {
+            fileInput.click();
+        });
+
+        fileInput.addEventListener('change', (e) => {
+            if (e.target.files.length > 0) {
+                addFiles(e.target.files);
+                fileInput.value = '';
+            }
+        });
+
+        // Drag and drop
+        dropZone.addEventListener('click', () => {
+            fileInput.click();
+        });
+
+        dropZone.addEventListener('dragenter', (e) => {
+            e.preventDefault();
+            dropZone.classList.add('drag-over');
+        });
+
+        dropZone.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            dropZone.classList.add('drag-over');
+        });
+
+        dropZone.addEventListener('dragleave', (e) => {
+            e.preventDefault();
+            dropZone.classList.remove('drag-over');
+        });
+
+        dropZone.addEventListener('drop', (e) => {
+            e.preventDefault();
+            dropZone.classList.remove('drag-over');
+            
+            if (e.dataTransfer.files.length > 0) {
+                addFiles(e.dataTransfer.files);
+            }
+        });
+
+        applyRulesBtn.addEventListener('click', applyRenameRules);
+        resetRulesBtn.addEventListener('click', resetRules);
+        clearAllBtn.addEventListener('click', () => {
+            files = [];
+            renderFileList();
+            updateUIVisibility();
+            showToast('已清空所有文件');
+        });
+        exportIndividualBtn.addEventListener('click', exportIndividualFiles);
+        exportZipBtn.addEventListener('click', exportAsZip);
+
+        // Initialize
+        updateUIVisibility();
+    </script>
+
+</body>
+</html>
+    </div>
+    
+    <!-- App 推广浮窗 -->
+<style>
+  #app-promo {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 100px;
+    background: #fff;
+    border-top: 1px solid #ddd;
+    box-shadow: 0 -2px 8px rgba(0,0,0,0.1);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 16px;
+    font-family: sans-serif;
+    z-index: 9999;
+    box-sizing: border-box;
+  }
+  #app-promo img {
+    width: 64px;
+    height: 64px;
+    border-radius: 12px;
+    object-fit: cover;
+  }
+  #app-promo-content {
+    flex: 1;
+    margin-left: 12px;
+    padding-right: 8px;
+  }
+  #app-promo-title {
+    font-size: 16px;
+    font-weight: bold;
+    margin-bottom: 4px;
+    color: #333;
+  }
+  #app-promo-desc {
+    font-size: 14px;
+    color: #666;
+  }
+  #app-promo-close {
+    font-size: 24px;
+    color: #aaa;
+    cursor: pointer;
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px;
+    margin-left: 12px;
+    margin-right: 4px;
+    transition: background 0.2s;
+  }
+  #app-promo-close:active {
+    background: rgba(0,0,0,0.1);
+    border-radius: 50%;
+  }
+
+  @media (max-width: 480px) {
+    #app-promo {
+      height: 80px;
+      padding: 8px 12px;
+    }
+    #app-promo img {
+      width: 48px;
+      height: 48px;
+      border-radius: 8px;
+    }
+    #app-promo-title {
+      font-size: 15px;
+    }
+    #app-promo-desc {
+      font-size: 13px;
+    }
+    #app-promo-close {
+      font-size: 22px;
+      width: 40px;
+      height: 40px;
+    }
+  }
+</style>
+

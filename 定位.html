@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>手机定位</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #ffffff;
+            color: #000000;
+            line-height: 1.6;
+        }
+        pre {
+            background-color: #f5f5f5;
+            padding: 15px;
+            border-radius: 5px;
+            overflow-x: auto;
+            font-family: 'SF Mono', Monaco, 'Cascadia Code', 'Roboto Mono', Consolas, 'Courier New', monospace;
+        }
+        code {
+            background-color: #f5f5f5;
+            padding: 2px 4px;
+            border-radius: 3px;
+            font-family: 'SF Mono', Monaco, 'Cascadia Code', 'Roboto Mono', Consolas, 'Courier New', monospace;
+        }
+        h1, h2, h3, h4, h5, h6 {
+            margin-top: 20px;
+            margin-bottom: 10px;
+        }
+        p {
+            margin-bottom: 15px;
+        }
+        ul, ol {
+            margin-bottom: 15px;
+            padding-left: 20px;
+        }
+        blockquote {
+            border-left: 4px solid #ddd;
+            margin: 0;
+            padding-left: 15px;
+            color: #666;
+        }
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            margin-bottom: 15px;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: left;
+        }
+        th {
+            background-color: #f5f5f5;
+        }
+    </style>
+</head>
+<body>
+    <div id="content">
+        <!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>查找 · 我的设备</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: #1c1c1e;
+      display: flex; justify-content: center; align-items: center;
+      min-height: 100vh; font-family: -apple-system, 'Helvetica Neue', 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+      padding: 16px;
+    }
+    .phone {
+      width: 100%; max-width: 390px; height: 780px; background: #000;
+      border-radius: 48px; padding: 18px 10px;
+      box-shadow: 0 30px 60px rgba(0,0,0,0.6), 0 0 0 6px #2a2a2c, 0 0 0 8px #111;
+      display: flex; flex-direction: column;
+    }
+    .screen {
+      flex: 1; background: #f2f2f7; border-radius: 36px; overflow: hidden;
+      display: flex; flex-direction: column; position: relative;
+      box-shadow: inset 0 0 6px rgba(0,0,0,0.3);
+    }
+    .dynamic-island {
+      width: 120px; height: 30px; background: #000; border-radius: 20px;
+      position: absolute; top: 8px; left: 50%; transform: translateX(-50%); z-index: 20;
+    }
+    .status-bar {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 12px 24px 6px; font-size: 14px; font-weight: 600; color: #000;
+      background: #f2f2f7; position: relative; z-index: 10;
+    }
+    .time { font-weight: 590; }
+    .status-icons { display: flex; gap: 6px; align-items: center; }
+    .main-content {
+      flex: 1; overflow-y: auto; padding: 0 16px 12px; display: flex; flex-direction: column;
+      scrollbar-width: none; -ms-overflow-style: none;
+    }
+    .main-content::-webkit-scrollbar { display: none; }
+    .app-header { display: flex; align-items: center; justify-content: space-between; margin: 8px 0 14px; }
+    .app-header h1 { font-size: 28px; font-weight: 700; color: #000; word-break: break-word; }
+    .avatar {
+      width: 36px; height: 36px; background: #8e8e93; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center; color: #fff;
+      font-weight: 600; font-size: 16px; cursor: pointer;
+    }
+    .map-card {
+      background: #e5e5ea; border-radius: 20px; height: 220px; position: relative;
+      overflow: hidden; margin-bottom: 12px; border: 1px solid rgba(0,0,0,0.08);
+      background-image: linear-gradient(45deg, #d1d1d6 25%, transparent 25%),
+        linear-gradient(-45deg, #d1d1d6 25%, transparent 25%),
+        linear-gradient(135deg, #d1d1d6 25%, transparent 25%),
+        linear-gradient(-135deg, #d1d1d6 25%, transparent 25%);
+      background-position: 0 0, 0 10px, 10px -10px, -10px 0px;
+      background-size: 20px 20px; background-color: #e9e9ef;
+      display: flex; align-items: center; justify-content: center; flex-direction: column;
+    }
+    .map-placeholder {
+      text-align: center; color: #6e6e73; font-weight: 500; font-size: 15px;
+      background: rgba(255,255,255,0.7); padding: 8px 16px; border-radius: 20px;
+    }
+    .fake-coords { font-size: 12px; margin-top: 4px; color: #8e8e93; }
+    .last-location {
+      background: #fff; border-radius: 16px; padding: 14px 16px; margin-bottom: 16px;
+      display: flex; align-items: center; justify-content: space-between;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+    }
+    .last-location .label { font-size: 15px; font-weight: 500; color: #3a3a3c; }
+    .last-location .value { font-size: 15px; color: #8e8e93; }
+    .start-btn {
+      background: #007aff; color: white; border: none; border-radius: 14px; padding: 16px;
+      font-size: 17px; font-weight: 600; cursor: pointer; margin-top: 8px;
+      box-shadow: 0 4px 12px rgba(0,122,255,0.3); width: 100%;
+    }
+    .start-btn:disabled { background: #a0c4ff; }
+    .loading-log {
+      background: #fff; border-radius: 16px; padding: 14px; margin: 12px 0;
+      font-size: 14px; color: #1d1d1f; box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+      display: flex; flex-direction: column; gap: 10px; max-height: 200px; overflow-y: auto;
+    }
+    .log-item { display: flex; align-items: center; gap: 10px; animation: fadeInLog 0.3s forwards; }
+    @keyframes fadeInLog { to { opacity: 1; transform: translateY(0); } }
+    .spinner {
+      width: 16px; height: 16px; border: 2px solid #e0e0e0; border-top-color: #007aff;
+      border-radius: 50%; animation: spin 0.7s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .checkmark { color: #34c759; font-weight: 600; }
+    .failmark { color: #ff3b30; font-weight: 600; }
+    .payment-container { background: #fff; border-radius: 20px; padding: 20px 16px; margin: 10px 0; }
+    .plan-option {
+      border: 2px solid #e5e5ea; border-radius: 16px; padding: 14px; margin-bottom: 10px;
+      display: flex; justify-content: space-between; cursor: pointer; background: #fafafa;
+    }
+    .plan-option.selected { border-color: #007aff; background: #eaf2ff; }
+    .confirm-pay-btn {
+      background: #ff3b30; color: white; border: none; padding: 16px; border-radius: 14px;
+      width: 100%; margin-top: 16px; font-weight: 600; cursor: pointer;
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+    }
+    .confirm-pay-btn:disabled { opacity: 0.7; }
+    .extra-buttons { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .extra-btn {
+      background: #f2f2f7; color: #007aff; font-size: 13px; padding: 8px 12px;
+      border-radius: 10px; cursor: pointer; flex: 1; text-align: center; border: none;
+    }
+    .modal-overlay {
+      position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.5);
+      backdrop-filter: blur(8px); display: flex; align-items: center; justify-content: center;
+      z-index: 50; border-radius: 36px;
+    }
+    .modal-card {
+      background: #fff; border-radius: 24px; padding: 24px; margin: 24px;
+      text-align: center; width: 100%; max-width: 320px;
+    }
+    .device-input {
+      width: 100%; padding: 14px; border: 2px solid #e5e5ea; border-radius: 12px;
+      margin: 16px 0; outline: none;
+    }
+    .modal-btn {
+      background: #007aff; color: white; border: none; padding: 14px; border-radius: 14px;
+      width: 100%; margin-top: 8px; font-weight: 600; cursor: pointer;
+    }
+    .modal-btn.secondary { background: #e5e5ea; color: #1d1d1f; }
+    .result-overlay {
+      position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.5);
+      backdrop-filter: blur(8px); display: flex; align-items: center; justify-content: center;
+      z-index: 55; border-radius: 36px;
+    }
+    .clown-emoji { font-size: 64px; margin-bottom: 8px; }
+    .bottom-nav {
+      display: flex; justify-content: space-around; background: #f2f2f7;
+      padding: 8px 8px 20px; border-top: 1px solid #d9d9dc;
+    }
+    .nav-item { display: flex; flex-direction: column; align-items: center; font-size: 10px; color: #8e8e93; cursor: pointer; }
+    .nav-item.active { color: #007aff; }
+    .nav-item.disabled { opacity: 0.5; cursor: not-allowed; }
+    .profile-container { background: #fff; border-radius: 20px; padding: 20px; margin: 10px 0; text-align: center; }
+    .profile-avatar {
+      width: 64px; height: 64px; background: #8e8e93; border-radius: 50%; margin: 0 auto 12px;
+      display: flex; align-items: center; justify-content: center; color: #fff; font-size: 28px;
+    }
+    .profile-membership {
+      font-size: 14px; color: #6e6e73; background: #f2f2f7; padding: 4px 12px;
+      border-radius: 20px; display: inline-block; margin: 8px 0;
+    }
+    .activity-table { width: 100%; margin: 15px 0; border-collapse: collapse; }
+    .activity-table td { padding: 10px 8px; border-bottom: 1px solid #eee; font-size: 14px; }
+    .activity-table td:last-child { font-weight: 600; }
+    .hidden { display: none !important; }
+    .price-strikethrough { text-decoration: line-through; color: #8e8e93; margin-right: 6px; }
+    .failed-message {
+      background: #fff; border-radius: 16px; padding: 14px; margin: 12px 0;
+      font-size: 14px; color: #ff3b30; text-align: center;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+    }
+  </style>
+</head>
+<body>
+<div class="phone">
+  <div class="screen" id="screenContainer">
+    <div class="dynamic-island"></div>
+
+    <!-- 查找页面 -->
+    <div id="findView" class="main-content" style="display: flex; flex-direction: column; height: 100%;">
+      <div class="status-bar"><span class="time">9:41</span><span class="status-icons">📶 🔋 91%</span></div>
+      <div style="flex:1; display: flex; flex-direction: column;">
+        <div class="app-header"><h1 id="deviceTitle">我的iPhone</h1><div class="avatar" id="profileAvatarBtn">👤</div></div>
+        <div class="map-card" id="mapCard"><div class="map-placeholder" id="mapPlaceholder"><span>📍 暂无定位信息</span><div class="fake-coords" id="randomCoordsDisplay">—.—° N, —.—° W</div></div></div>
+        <div class="last-location"><span class="label" id="lastLocationLabel">上次定位</span><span class="value" id="lastLocationText">没有上次定位</span></div>
+        <div id="loadingLogContainer" class="loading-log hidden"></div>
+        <div id="failedMessageBox" class="failed-message hidden">⚠️ 定位失败</div>
+        <button class="start-btn" id="startLocateBtn">开始定位我的iPhone</button>
+      </div>
+      <div class="bottom-nav">
+        <div class="nav-item disabled"><span>👥</span><span>联系人</span></div>
+        <div class="nav-item active"><span>📱</span><span>设备</span></div>
+        <div class="nav-item disabled"><span>🎒</span><span>物品</span></div>
+        <div class="nav-item" id="profileNavBtn"><span>👤</span><span>我</span></div>
+      </div>
+    </div>
+
+    <!-- 支付页面 -->
+    <div id="paymentView" class="main-content hidden" style="height: 100%;">
+      <div class="status-bar"><span class="time">9:41</span><span class="status-icons">📶 🔋 91%</span></div>
+      <div style="flex:1; overflow-y: auto;">
+        <div class="payment-container" id="paymentContainer"></div>
+        <div class="extra-buttons">
+          <button class="extra-btn" id="restorePurchaseBtn">恢复购买</button>
+          <button class="extra-btn" id="privacyBtn">隐私协议</button>
+          <button class="extra-btn" id="teamBtn">团队使用</button>
+          <button class="extra-btn" id="redeemCodeBtn">兑换码</button>
+        </div>
+        <button class="modal-btn secondary" id="exitPaymentBtn" style="margin-top:12px;">退出支付</button>
+      </div>
+    </div>
+
+    <!-- 个人中心 -->
+    <div id="profileView" class="main-content hidden" style="height: 100%;">
+      <div class="status-bar"><span class="time">9:41</span><span class="status-icons">📶 🔋 91%</span></div>
+      <div style="flex:1; overflow-y: auto;">
+        <div class="profile-container">
+          <div class="profile-avatar">👤</div>
+          <div class="profile-name" id="profileDeviceName">我的iPhone</div>
+          <div class="profile-membership" id="profileMembership">普通会员</div>
+          <p style="font-size:14px; color:#6e6e73;">设备名称: <span id="profileDeviceDisplay"></span></p>
+          <div id="profileActionArea" style="margin-top:16px;"></div>
+          <button class="extra-btn" id="freeMemberBtn" style="margin-top:10px; width:100%;">🎁 免费领会员</button>
+        </div>
+        <button class="profile-back-btn" id="profileBackBtn" style="background:#007aff; color:white; border:none; padding:14px; border-radius:14px; width:100%; margin-top:12px; font-weight:600;">返回查找</button>
+      </div>
+    </div>
+
+    <!-- 模态框 -->
+    <div id="deviceNameModal" class="modal-overlay">
+      <div class="modal-card"><h3>📱 设置设备名称</h3><input type="text" class="device-input" id="deviceNameInput" placeholder="iPhone 15 Pro Max"><button class="modal-btn" id="confirmDeviceNameBtn">确认</button><button class="modal-btn secondary" id="randomNameBtn">🎲 随机名称</button><button class="modal-btn secondary" id="laterSetupBtn">稍后设置</button></div>
+    </div>
+    <div id="welcomeModal" class="modal-overlay hidden">
+      <div class="modal-card">
+        <div style="font-size:48px;">🎉</div>
+        <h2>恭喜你！</h2>
+        <p style="margin:12px 0;">获得 <strong>新人免费定位一次</strong></p>
+        <p style="font-size:13px; color:#6e6e73;">使用全球卫星网络，精确定位您的设备</p>
+        <button class="modal-btn" id="startFreeLocateBtn">开始免费定位</button>
+        <button class="modal-btn secondary" id="skipFreeBtn">稍后再说</button>
+      </div>
+    </div>
+    <div id="passwordModal" class="modal-overlay hidden">
+      <div class="modal-card"><h3>🔐 验证密码</h3><input type="password" class="device-input" id="passwordInput" placeholder="密码"><div id="passwordSpinner" class="hidden"><div class="spinner" style="width:32px; height:32px; margin:0 auto;"></div><p>正在验证...</p></div><div id="passwordComplete" class="hidden"><span class="checkmark" style="font-size:32px;">✓</span><p>完成</p></div><button class="modal-btn" id="submitPasswordBtn">确认购买</button><button class="modal-btn secondary" id="cancelPasswordBtn">取消</button></div>
+    </div>
+    <div id="successTipModal" class="modal-overlay hidden">
+      <div class="modal-card"><div style="font-size:40px;">✅</div><h2>购买成功</h2><p id="successSubText">你已成功的完成购买</p><button class="modal-btn" id="dismissSuccessTipBtn">好的</button></div>
+    </div>
+    <div id="noLocationModal" class="modal-overlay hidden">
+      <div class="modal-card"><div style="font-size:40px;">🔒</div><h3>定位保护未激活</h3><p>您的手机尚未获得高级定位保障，若丢失将无法精准找回。</p><button class="modal-btn" id="noLocationOkBtn">知道了</button><button class="modal-btn secondary" id="noLocationBuyBtn">前往激活保障</button></div>
+    </div>
+    <div id="redeemInputModal" class="modal-overlay hidden">
+      <div class="modal-card"><h3>🎁 兑换码</h3><input type="text" class="device-input" id="redeemCodeInput" placeholder="请输入兑换码"><button class="modal-btn" id="submitRedeemBtn">兑换</button><button class="modal-btn secondary" id="cancelRedeemBtn">取消</button></div>
+    </div>
+    <div id="redeemDetailModal" class="modal-overlay hidden">
+      <div class="modal-card"><h3 id="redeemTitle">终身会员</h3><p id="redeemPriceDisplay" style="font-size:18px; margin:12px 0;"></p><button class="modal-btn" id="confirmRedeemBtn">兑换</button><button class="modal-btn secondary" id="cancelRedeemDetailBtn">取消</button></div>
+    </div>
+    <div id="redeemSuccessModal" class="modal-overlay hidden">
+      <div class="modal-card"><div style="font-size:48px;">✅</div><h3>兑换完成</h3><button class="modal-btn" id="openAppBtn">打开应用</button></div>
+    </div>
+    <div id="genericAlertModal" class="modal-overlay hidden">
+      <div class="modal-card"><p id="genericAlertText"></p><button class="modal-btn" id="closeGenericAlertBtn">好的</button></div>
+    </div>
+    <div id="freeMemberModal" class="modal-overlay hidden">
+      <div class="modal-card" style="text-align:left; max-width:340px;">
+        <h3 style="text-align:center;">🎉 分享体验，免费领会员</h3>
+        <p style="font-size:14px; color:#3a3a3c; margin:12px 0; text-align:center;">分享你的使用体验到社交平台，并附上App Store好评截图，即可根据点赞/观看量领取对应会员！</p>
+        <table class="activity-table">
+          <tr><td>👍 10个赞</td><td>+ App Store好评</td><td>→ <strong>月度会员</strong></td></tr>
+          <tr><td>👍 20个赞</td><td>+ App Store好评</td><td>→ <strong>季度会员</strong></td></tr>
+          <tr><td>👍 50个赞</td><td>+ App Store好评</td><td>→ <strong>年度会员</strong></td></tr>
+          <tr><td>👍 1000赞 / 👀 1万观看</td><td>+ App Store好评</td><td>→ <strong>终身会员</strong></td></tr>
+        </table>
+        <p style="font-size:13px; color:#6e6e73; margin-top:12px;">满足条件后请通过下方联系我们审核。</p>
+        <button class="modal-btn secondary" id="contactUsBtn" style="margin-top:16px;">联系我们</button>
+        <button class="modal-btn" id="closeFreeMemberBtn">知道了</button>
+      </div>
+    </div>
+    <div id="resultOverlay" class="result-overlay hidden">
+      <div class="modal-card"><div class="clown-emoji">🤡</div><div class="result-text">经过Apple服务器核对，及30颗卫星交叉校验，<br>定位结果：<strong>您的手机正在您手中</strong></div><div class="result-sub">小丑竟是你自己</div><button class="thanks-btn" id="dismissResultBtn">好的，谢谢</button></div>
+    </div>
+  </div>
+</div>
+
+<script>
+  (function() {
+    // DOM 元素
+    const findView = document.getElementById('findView');
+    const paymentView = document.getElementById('paymentView');
+    const profileView = document.getElementById('profileView');
+    const startBtn = document.getElementById('startLocateBtn');
+    const lastLocationText = document.getElementById('lastLocationText');
+    const lastLocationLabel = document.getElementById('lastLocationLabel');
+    const loadingLogContainer = document.getElementById('loadingLogContainer');
+    const failedMessageBox = document.getElementById('failedMessageBox');
+    const resultOverlay = document.getElementById('resultOverlay');
+    const paymentContainer = document.getElementById('paymentContainer');
+    const passwordModal = document.getElementById('passwordModal');
+    const passwordInput = document.getElementById('passwordInput');
+    const submitPasswordBtn = document.getElementById('submitPasswordBtn');
+    const cancelPasswordBtn = document.getElementById('cancelPasswordBtn');
+    const passwordSpinner = document.getElementById('passwordSpinner');
+    const passwordComplete = document.getElementById('passwordComplete');
+    const successTipModal = document.getElementById('successTipModal');
+    const dismissSuccessTipBtn = document.getElementById('dismissSuccessTipBtn');
+    const successSubText = document.getElementById('successSubText');
+    const deviceTitle = document.getElementById('deviceTitle');
+    const deviceNameInput = document.getElementById('deviceNameInput');
+    const confirmDeviceNameBtn = document.getElementById('confirmDeviceNameBtn');
+    const randomNameBtn = document.getElementById('randomNameBtn');
+    const laterSetupBtn = document.getElementById('laterSetupBtn');
+    const welcomeModal = document.getElementById('welcomeModal');
+    const startFreeLocateBtn = document.getElementById('startFreeLocateBtn');
+    const skipFreeBtn = document.getElementById('skipFreeBtn');
+    const profileMembership = document.getElementById('profileMembership');
+    const profileDeviceDisplay = document.getElementById('profileDeviceDisplay');
+    const profileDeviceName = document.getElementById('profileDeviceName');
+    const profileActionArea = document.getElementById('profileActionArea');
+    const redeemInputModal = document.getElementById('redeemInputModal');
+    const redeemCodeInput = document.getElementById('redeemCodeInput');
+    const redeemDetailModal = document.getElementById('redeemDetailModal');
+    const redeemPriceDisplay = document.getElementById('redeemPriceDisplay');
+    const confirmRedeemBtn = document.getElementById('confirmRedeemBtn');
+    const redeemSuccessModal = document.getElementById('redeemSuccessModal');
+    const openAppBtn = document.getElementById('openAppBtn');
+    const genericAlertModal = document.getElementById('genericAlertModal');
+    const genericAlertText = document.getElementById('genericAlertText');
+    const freeMemberModal = document.getElementById('freeMemberModal');
+    const contactUsBtn = document.getElementById('contactUsBtn');
+    const noLocationModal = document.getElementById('noLocationModal');
+
+    let deviceName = '我的iPhone';
+    let paymentCompleted = false;
+    let locatingFinished = false;
+    let selectedPlan = 'yearly';
+    let confirmPayBtnRef = null;
+    let isLocating = false;
+    let hasShownResult = false;
+    let freeLocateUsed = false;
+
+    const randomNames = ["超级iPhone", "侦探设备", "我的小可爱", "时空穿梭机", "钢铁侠", "007特工", "好运连连", "风暴之锤", "闪电侠", "小仙女"];
+
+    function randomCoord() { const lat = (Math.random()*180-90).toFixed(4); const lng = (Math.random()*360-180).toFixed(4); return { lat, lng }; }
+    function randomDuration(min=1000,max=10000) { return Math.floor(Math.random()*(max-min+1))+min; }
+
+    function addStepWithSpinner(text, duration) {
+      const dur = duration || randomDuration(1200,8000);
+      return new Promise(resolve => {
+        const item = document.createElement('div'); item.className='log-item';
+        item.innerHTML = `<div class="log-icon"><div class="spinner"></div></div><span>${text}</span>`;
+        loadingLogContainer.appendChild(item);
+        setTimeout(() => {
+          item.querySelector('.log-icon').innerHTML = '<span class="checkmark">✓</span>';
+          setTimeout(resolve, 400);
+        }, dur);
+      });
+    }
+
+    function setDeviceName(name) {
+      deviceName = name;
+      deviceTitle.textContent = deviceName;
+      startBtn.textContent = `开始定位${deviceName}`;
+      lastLocationLabel.textContent = `${deviceName} 上次定位`;
+      updateMembershipUI();
+      document.getElementById('deviceNameModal').classList.add('hidden');
+      welcomeModal.classList.remove('hidden');
+    }
+
+    function updateMembershipUI() {
+      let membershipText = '普通会员';
+      if (paymentCompleted) {
+        if (selectedPlan === 'lifetime') membershipText = '终身会员';
+        else if (selectedPlan === 'yearly') membershipText = '年度会员';
+        else if (selectedPlan === 'quarterly') membershipText = '季度会员';
+        else if (selectedPlan === 'monthly') membershipText = '月度会员';
+      }
+      profileMembership.textContent = membershipText;
+      profileDeviceDisplay.textContent = deviceName;
+      profileDeviceName.textContent = deviceName;
+      profileActionArea.innerHTML = '';
+      if (!paymentCompleted) {
+        const buyBtn = document.createElement('button');
+        buyBtn.className = 'extra-btn'; buyBtn.textContent = '购买会员';
+        buyBtn.onclick = () => { profileView.classList.add('hidden'); paymentView.classList.remove('hidden'); renderPaymentPlans('🔓 解锁高级定位'); };
+        profileActionArea.appendChild(buyBtn);
+      } else if (selectedPlan !== 'lifetime') {
+        const changeBtn = document.createElement('button');
+        changeBtn.className = 'extra-btn'; changeBtn.textContent = '更改方案';
+        changeBtn.onclick = () => { profileView.classList.add('hidden'); paymentView.classList.remove('hidden'); renderPaymentPlans('🔓 解锁高级定位'); };
+        profileActionArea.appendChild(changeBtn);
+      }
+    }
+
+    function renderPaymentPlans(title = '🔓 解锁高级定位') {
+      paymentContainer.innerHTML = `
+        <div class="payment-title">${title}</div>
+        <div class="payment-sub">需订阅才能查看精确位置结果</div>
+        <div class="plan-option" data-plan="monthly"><span class="plan-name">月度订阅</span><span class="plan-price">¥2,998/月</span></div>
+        <div class="plan-option" data-plan="quarterly"><span class="plan-name">季度订阅</span><span class="plan-price">¥7,998/季</span></div>
+        <div class="plan-option selected" data-plan="yearly"><span class="plan-name">年度订阅</span><span class="plan-price">¥12,998/年</span></div>
+        <div class="plan-option" data-plan="lifetime"><span class="plan-name">终身会员</span><span class="plan-price">¥19,998</span></div>
+        <button class="confirm-pay-btn" id="confirmPayBtn">确认购买</button>
+      `;
+      document.querySelectorAll('.plan-option').forEach(opt => {
+        opt.onclick = () => {
+          document.querySelectorAll('.plan-option').forEach(o=>o.classList.remove('selected'));
+          opt.classList.add('selected');
+          selectedPlan = opt.dataset.plan;
+        };
+      });
+      confirmPayBtnRef = document.getElementById('confirmPayBtn');
+      if(confirmPayBtnRef) confirmPayBtnRef.onclick = startPaymentDelay;
+    }
+
+    async function startPaymentDelay() {
+      if (!confirmPayBtnRef) return;
+      confirmPayBtnRef.disabled = true;
+      const originalText = confirmPayBtnRef.innerHTML;
+      confirmPayBtnRef.innerHTML = '<div class="spinner" style="width:18px;height:18px;"></div> 正在连接...';
+      await new Promise(r => setTimeout(r, randomDuration(2000, 3000)));
+      confirmPayBtnRef.disabled = false;
+      confirmPayBtnRef.innerHTML = originalText;
+      openPasswordModal();
+    }
+
+    function openPasswordModal() {
+      passwordModal.classList.remove('hidden');
+      passwordInput.value = ''; passwordSpinner.classList.add('hidden'); passwordComplete.classList.add('hidden');
+      submitPasswordBtn.classList.remove('hidden'); cancelPasswordBtn.classList.remove('hidden');
+      passwordInput.disabled = false; passwordInput.focus();
+    }
+
+    // 免费定位：所有步骤完成，然后显示失败
+    async function startFreeLocate() {
+      welcomeModal.classList.add('hidden');
+      freeLocateUsed = true;
+      isLocating = true;
+      startBtn.disabled = true;
+      startBtn.textContent = '免费定位中...';
+      loadingLogContainer.innerHTML = '';
+      loadingLogContainer.classList.remove('hidden');
+      failedMessageBox.classList.add('hidden');
+
+      const coord1 = randomCoord();
+      document.getElementById('randomCoordsDisplay').textContent = `${coord1.lat}° N, ${coord1.lng}° W`;
+      document.getElementById('mapPlaceholder').innerHTML = '<span>🛰️ 正在搜索卫星信号...</span><div class="fake-coords">'+document.getElementById('randomCoordsDisplay').textContent+'</div>';
+
+      await addStepWithSpinner('正在连接 Apple 服务器...', randomDuration(1000,4000));
+      await addStepWithSpinner('已建立安全通道，验证凭证...', randomDuration(800,3000));
+      await addStepWithSpinner('获取全球定位卫星星历...', randomDuration(1200,5000));
+      await addStepWithSpinner('正在锁定目标设备 IMEI 匹配...', randomDuration(1000,4000));
+      await addStepWithSpinner(`已匹配设备：${deviceName}`, 800);
+      await addStepWithSpinner('正在加密定位数据流 (AES-256)...', randomDuration(1200,5000));
+      await addStepWithSpinner('正在校准30颗卫星信号...', randomDuration(3000,7000));
+      await addStepWithSpinner('正在进行交叉验证与身份核对...', randomDuration(1500,5000));
+
+      // 全部完成，显示失败
+      const failItem = document.createElement('div');
+      failItem.className = 'log-item';
+      failItem.innerHTML = '<div class="log-icon"><span class="failmark">✗</span></div><span>定位失败：无法获取精确位置</span>';
+      loadingLogContainer.appendChild(failItem);
+      loadingLogContainer.scrollTop = loadingLogContainer.scrollHeight;
+
+      isLocating = false;
+      startBtn.disabled = false;
+      startBtn.textContent = '重新定位';
+      failedMessageBox.classList.remove('hidden');
+    }
+
+    startFreeLocateBtn.onclick = startFreeLocate;
+    skipFreeBtn.onclick = () => { welcomeModal.classList.add('hidden'); };
+
+    confirmDeviceNameBtn.onclick = () => setDeviceName(deviceNameInput.value.trim() || 'iPhone 15 Pro Max');
+    randomNameBtn.onclick = () => { deviceNameInput.value = randomNames[Math.floor(Math.random() * randomNames.length)]; };
+    laterSetupBtn.onclick = () => setDeviceName('iPhone 15 Pro Max');
+
+    submitPasswordBtn.onclick = async () => {
+      submitPasswordBtn.classList.add('hidden'); cancelPasswordBtn.classList.add('hidden');
+      passwordInput.disabled = true; passwordSpinner.classList.remove('hidden');
+      await new Promise(r=>setTimeout(r, randomDuration(1500,4000)));
+      passwordSpinner.classList.add('hidden'); passwordComplete.classList.remove('hidden');
+      await new Promise(r=>setTimeout(r,1200));
+      closePasswordModal();
+      if (confirmPayBtnRef) { confirmPayBtnRef.disabled = true; confirmPayBtnRef.innerHTML = '<div class="spinner" style="width:18px;height:18px;"></div> 处理中...'; }
+      await new Promise(r=>setTimeout(r, randomDuration(2000,5000)));
+      paymentCompleted = true;
+      updateMembershipUI();
+      successSubText.textContent = selectedPlan==='lifetime'?'感谢你的购买':'你已成功的完成购买';
+      successTipModal.classList.remove('hidden');
+    };
+    cancelPasswordBtn.onclick = () => passwordModal.classList.add('hidden');
+    function closePasswordModal() { passwordModal.classList.add('hidden'); }
+
+    dismissSuccessTipBtn.onclick = async () => {
+      successTipModal.classList.add('hidden');
+      if(confirmPayBtnRef) { confirmPayBtnRef.innerHTML = '<div class="spinner" style="width:18px;height:18px;"></div> 处理中...'; }
+      await new Promise(r=>setTimeout(r,1500));
+      paymentContainer.innerHTML = `<div class="success-box"><div class="success-icon">✅</div><div class="success-text">购买成功</div><p>感谢订阅</p><button class="return-btn" id="returnToFindBtn">← 返回查找</button></div>`;
+      document.getElementById('returnToFindBtn').onclick = () => { paymentView.classList.add('hidden'); findView.classList.remove('hidden'); if(locatingFinished) resultOverlay.classList.remove('hidden'); };
+      confirmPayBtnRef = null;
+    };
+
+    document.getElementById('exitPaymentBtn').onclick = () => {
+      if(!paymentCompleted) noLocationModal.classList.remove('hidden');
+      else { paymentView.classList.add('hidden'); findView.classList.remove('hidden'); }
+    };
+    document.getElementById('noLocationOkBtn').onclick = () => { noLocationModal.classList.add('hidden'); paymentView.classList.add('hidden'); findView.classList.remove('hidden'); };
+    document.getElementById('noLocationBuyBtn').onclick = () => noLocationModal.classList.add('hidden');
+
+    document.getElementById('redeemCodeBtn').onclick = () => { redeemInputModal.classList.remove('hidden'); redeemCodeInput.value=''; redeemCodeInput.focus(); };
+    document.getElementById('cancelRedeemBtn').onclick = () => redeemInputModal.classList.add('hidden');
+    document.getElementById('submitRedeemBtn').onclick = () => {
+      const code = redeemCodeInput.value.trim();
+      if (code === '123456') { redeemInputModal.classList.add('hidden'); showRedeemDetail('免费', '¥0.00'); }
+      else if (code === 'abcdefg') { redeemInputModal.classList.add('hidden'); showRedeemDetail('特惠', '¥0.01'); }
+      else { genericAlertText.textContent = '兑换码无效'; genericAlertModal.classList.remove('hidden'); }
+    };
+    redeemCodeInput.addEventListener('keypress', e => { if(e.key==='Enter') document.getElementById('submitRedeemBtn').click(); });
+
+    function showRedeemDetail(title, price) {
+      document.getElementById('redeemTitle').textContent = `终身会员 (${title})`;
+      redeemPriceDisplay.innerHTML = price==='¥0.00' ? '<strong style="color:#34c759;">¥0.00</strong>' : `<span class="price-strikethrough">¥12,999</span> <strong style="color:#ff3b30;">${price}</strong>`;
+      redeemDetailModal.classList.remove('hidden');
+    }
+    document.getElementById('cancelRedeemDetailBtn').onclick = () => redeemDetailModal.classList.add('hidden');
+    confirmRedeemBtn.onclick = () => { redeemDetailModal.classList.add('hidden'); openPasswordModalForRedeem(); };
+    function openPasswordModalForRedeem() {
+      passwordModal.classList.remove('hidden'); passwordInput.value=''; passwordSpinner.classList.add('hidden'); passwordComplete.classList.add('hidden');
+      submitPasswordBtn.classList.remove('hidden'); cancelPasswordBtn.classList.remove('hidden'); passwordInput.disabled=false;
+      const newSubmit = submitPasswordBtn.cloneNode(true);
+      submitPasswordBtn.parentNode.replaceChild(newSubmit, submitPasswordBtn);
+      newSubmit.onclick = async () => {
+        newSubmit.classList.add('hidden'); cancelPasswordBtn.classList.add('hidden');
+        passwordInput.disabled = true; passwordSpinner.classList.remove('hidden');
+        await new Promise(r=>setTimeout(r, randomDuration(1500,4000)));
+        passwordSpinner.classList.add('hidden'); passwordComplete.classList.remove('hidden');
+        await new Promise(r=>setTimeout(r,1200));
+        closePasswordModal();
+        paymentCompleted = true; selectedPlan = 'lifetime';
+        updateMembershipUI();
+        redeemSuccessModal.classList.remove('hidden');
+      };
+    }
+    openAppBtn.onclick = () => { redeemSuccessModal.classList.add('hidden'); paymentView.classList.add('hidden'); findView.classList.remove('hidden'); };
+
+    document.getElementById('restorePurchaseBtn').onclick = () => { genericAlertText.textContent='未找到可恢复的购买项目'; genericAlertModal.classList.remove('hidden'); };
+    document.getElementById('privacyBtn').onclick = () => { genericAlertText.textContent='隐私协议：我们十分重视您的隐私...'; genericAlertModal.classList.remove('hidden'); };
+    document.getElementById('teamBtn').onclick = () => { genericAlertText.textContent='团队使用功能即将推出'; genericAlertModal.classList.remove('hidden'); };
+    document.getElementById('closeGenericAlertBtn').onclick = () => genericAlertModal.classList.add('hidden');
+
+    contactUsBtn.onclick = () => { genericAlertText.textContent = '联系我们功能暂未开放，敬请期待。'; genericAlertModal.classList.remove('hidden'); };
+    document.getElementById('freeMemberBtn').onclick = () => freeMemberModal.classList.remove('hidden');
+    document.getElementById('closeFreeMemberBtn').onclick = () => freeMemberModal.classList.add('hidden');
+
+    document.getElementById('dismissResultBtn').onclick = () => {
+      resultOverlay.classList.add('hidden'); hasShownResult = true;
+      lastLocationText.textContent = '就在你手上';
+      locatingFinished = false; startBtn.disabled = false; startBtn.textContent = `重新定位${deviceName}`;
+      loadingLogContainer.classList.add('hidden'); loadingLogContainer.innerHTML = '';
+      failedMessageBox.classList.add('hidden');
+    };
+
+    // 主按钮
+    startBtn.onclick = async () => {
+      if (isLocating) return;
+      if (paymentCompleted) {
+        if (locatingFinished && hasShownResult) {
+          locatingFinished = false; hasShownResult = false;
+          startBtn.textContent = `开始定位${deviceName}`;
+          lastLocationText.textContent = '没有上次定位';
+          failedMessageBox.classList.add('hidden');
+          loadingLogContainer.classList.add('hidden');
+          return;
+        }
+        isLocating = true;
+        startBtn.disabled = true;
+        startBtn.textContent = '定位中...';
+        loadingLogContainer.innerHTML = '';
+        loadingLogContainer.classList.remove('hidden');
+        failedMessageBox.classList.add('hidden');
+        const coord1 = randomCoord();
+        document.getElementById('randomCoordsDisplay').textContent = `${coord1.lat}° N, ${coord1.lng}° W`;
+        document.getElementById('mapPlaceholder').innerHTML = '<span>🛰️ 正在搜索卫星信号...</span><div class="fake-coords">'+document.getElementById('randomCoordsDisplay').textContent+'</div>';
+        await addStepWithSpinner('正在连接 Apple 服务器...', randomDuration(1000,5000));
+        await addStepWithSpinner('已建立安全通道，验证凭证...', randomDuration(800,4000));
+        await addStepWithSpinner('获取全球定位卫星星历...', randomDuration(1200,6000));
+        await addStepWithSpinner('正在锁定目标设备 IMEI 匹配...', randomDuration(1000,5000));
+        await addStepWithSpinner(`已匹配设备：${deviceName}`, 800);
+        await addStepWithSpinner('正在加密定位数据流 (AES-256)...', randomDuration(1200,6000));
+        await addStepWithSpinner('正在校准30颗卫星信号...', randomDuration(3000,9000));
+        await addStepWithSpinner('正在进行最终身份核对...', randomDuration(1500,8000));
+        locatingFinished = true;
+        lastLocationText.textContent = '刚刚 · 定位成功';
+        document.getElementById('mapPlaceholder').innerHTML = '<span>📍 位置已确定</span><div class="fake-coords">精确坐标已加密</div>';
+        startBtn.textContent = '重新定位';
+        startBtn.disabled = false;
+        isLocating = false;
+        await new Promise(r=>setTimeout(r,600));
+        hasShownResult = true;
+        resultOverlay.classList.remove('hidden');
+      } else {
+        if (freeLocateUsed) {
+          // 直接跳支付，不再弹窗
+          findView.classList.add('hidden');
+          paymentView.classList.remove('hidden');
+          renderPaymentPlans('🔓 重新定位需要购买会员');
+        } else {
+          startFreeLocate();
+        }
+      }
+    };
+
+    function openProfile() { updateMembershipUI(); findView.classList.add('hidden'); paymentView.classList.add('hidden'); profileView.classList.remove('hidden'); }
+    document.getElementById('profileAvatarBtn').onclick = openProfile;
+    document.getElementById('profileNavBtn').onclick = openProfile;
+    document.getElementById('profileBackBtn').onclick = () => { profileView.classList.add('hidden'); findView.classList.remove('hidden'); };
+
+    // 初始化
+    document.getElementById('deviceNameModal').classList.remove('hidden');
+    deviceNameInput.focus();
+    renderPaymentPlans('🔓 解锁高级定位');
+    updateMembershipUI();
+    lastLocationLabel.textContent = `${deviceName} 上次定位`;
+  })();
+</script>
+</body>
+</html>
+    </div>

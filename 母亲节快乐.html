@@ -1,0 +1,1241 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>母亲节快乐</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #ffffff;
+            color: #000000;
+            line-height: 1.6;
+        }
+        pre {
+            background-color: #f5f5f5;
+            padding: 15px;
+            border-radius: 5px;
+            overflow-x: auto;
+            font-family: 'SF Mono', Monaco, 'Cascadia Code', 'Roboto Mono', Consolas, 'Courier New', monospace;
+        }
+        code {
+            background-color: #f5f5f5;
+            padding: 2px 4px;
+            border-radius: 3px;
+            font-family: 'SF Mono', Monaco, 'Cascadia Code', 'Roboto Mono', Consolas, 'Courier New', monospace;
+        }
+        h1, h2, h3, h4, h5, h6 {
+            margin-top: 20px;
+            margin-bottom: 10px;
+        }
+        p {
+            margin-bottom: 15px;
+        }
+        ul, ol {
+            margin-bottom: 15px;
+            padding-left: 20px;
+        }
+        blockquote {
+            border-left: 4px solid #ddd;
+            margin: 0;
+            padding-left: 15px;
+            color: #666;
+        }
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            margin-bottom: 15px;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: left;
+        }
+        th {
+            background-color: #f5f5f5;
+        }
+    </style>
+</head>
+<body>
+    <div id="content">
+        <!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>💐 母亲节快乐 - 献给最爱的妈妈</title>
+    <style>
+        :root {
+            --rose: #e75480;
+            --rose-dark: #c0395b;
+            --pink-light: #ffd1dc;
+            --pink-lighter: #fff0f3;
+            --cream: #fffaf7;
+            --gold: #f4c430;
+            --candle-flame: #ff9d3c;
+            --text-dark: #4a2c3d;
+            --white: #ffffff;
+            --shadow-soft: 0 8px 32px rgba(231, 84, 128, 0.18);
+            --shadow-card: 0 12px 40px rgba(180, 60, 80, 0.2);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', 'Noto Serif SC', 'STSong', 'Songti SC', 'KaiTi', '楷体', serif;
+            min-height: 100vh;
+            overflow-x: hidden;
+            cursor: default;
+            background: linear-gradient(170deg, #fff5f7 0%, #ffe8ee 25%, #fff0f5 50%, #ffeff4 75%, #fff5f8 100%);
+            background-attachment: fixed;
+            -webkit-tap-highlight-color: transparent;
+            user-select: none;
+            -webkit-user-select: none;
+            position: relative;
+        }
+
+        /* ========== Canvas 背景 ========== */
+        #petalCanvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* ========== 点击爱心容器 ========== */
+        .click-hearts-layer {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 2;
+        }
+        .click-heart {
+            position: absolute;
+            font-size: 28px;
+            animation: heartFloatUp 2.2s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+            pointer-events: none;
+            filter: drop-shadow(0 4px 8px rgba(231, 84, 128, 0.35));
+        }
+        @keyframes heartFloatUp {
+            0% {
+                opacity: 1;
+                transform: translateY(0) scale(0.6) rotate(0deg);
+            }
+            30% {
+                opacity: 1;
+                transform: translateY(-80px) scale(1.3) rotate(15deg);
+            }
+            70% {
+                opacity: 0.7;
+                transform: translateY(-200px) scale(1.1) rotate(-10deg);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-340px) scale(0.4) rotate(25deg);
+            }
+        }
+
+        /* ========== 主内容容器 ========== */
+        .main-container {
+            position: relative;
+            z-index: 10;
+            max-width: 720px;
+            margin: 0 auto;
+            padding: 30px 20px 50px;
+        }
+
+        /* ========== 顶部装饰花环 ========== */
+        .floral-garland {
+            text-align: center;
+            font-size: 38px;
+            letter-spacing: 6px;
+            animation: garlandSway 4s ease-in-out infinite;
+            margin-bottom: 6px;
+            filter: drop-shadow(0 3px 6px rgba(231, 84, 128, 0.25));
+        }
+        @keyframes garlandSway {
+            0%,
+            100% {
+                transform: rotate(-1.5deg);
+            }
+            50% {
+                transform: rotate(1.5deg);
+            }
+        }
+        .floral-garland span {
+            display: inline-block;
+            animation: bloomPulse 2.5s ease-in-out infinite;
+        }
+        .floral-garland span:nth-child(1) {
+            animation-delay: 0s;
+        }
+        .floral-garland span:nth-child(2) {
+            animation-delay: 0.25s;
+        }
+        .floral-garland span:nth-child(3) {
+            animation-delay: 0.5s;
+        }
+        .floral-garland span:nth-child(4) {
+            animation-delay: 0.75s;
+        }
+        .floral-garland span:nth-child(5) {
+            animation-delay: 1s;
+        }
+        .floral-garland span:nth-child(6) {
+            animation-delay: 1.25s;
+        }
+        .floral-garland span:nth-child(7) {
+            animation-delay: 1.5s;
+        }
+        @keyframes bloomPulse {
+            0%,
+            100% {
+                transform: scale(1) translateY(0);
+            }
+            40% {
+                transform: scale(1.2) translateY(-6px);
+            }
+            60% {
+                transform: scale(0.95) translateY(2px);
+            }
+        }
+
+        /* ========== 标题区 ========== */
+        .title-section {
+            text-align: center;
+            padding: 20px 10px 10px;
+        }
+        .subtitle-small {
+            font-size: 1rem;
+            color: #c97a8e;
+            letter-spacing: 4px;
+            margin-bottom: 8px;
+            animation: fadeInDown 1s ease-out;
+        }
+        .main-title {
+            font-size: clamp(2rem, 5vw, 2.8rem);
+            font-weight: bold;
+            color: var(--rose-dark);
+            letter-spacing: 3px;
+            min-height: 1.4em;
+            position: relative;
+            display: inline-block;
+            text-shadow: 0 2px 8px rgba(192, 57, 91, 0.2);
+        }
+        .main-title .cursor-blink {
+            display: inline-block;
+            width: 3px;
+            height: 1em;
+            background: var(--rose);
+            margin-left: 2px;
+            animation: cursorBlink 0.7s step-end infinite;
+            vertical-align: text-bottom;
+        }
+        @keyframes cursorBlink {
+            50% {
+                opacity: 0;
+            }
+        }
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .title-glow {
+            display: block;
+            margin: 8px auto 0;
+            font-size: 1.1rem;
+            color: #b86b7e;
+            letter-spacing: 2px;
+            animation: fadeInDown 1s ease-out 0.5s both;
+        }
+
+        /* ========== 装饰分隔线 ========== */
+        .divider-flowers {
+            text-align: center;
+            font-size: 22px;
+            letter-spacing: 8px;
+            margin: 16px 0;
+            opacity: 0.8;
+            animation: fadeInDown 1s ease-out 0.7s both;
+        }
+
+        /* ========== 卡片区域 ========== */
+        .cards-row {
+            display: flex;
+            gap: 18px;
+            flex-wrap: wrap;
+            justify-content: center;
+            padding: 10px 0 20px;
+            perspective: 1200px;
+        }
+        .card-wrapper {
+            flex: 1 1 160px;
+            max-width: 200px;
+            min-width: 140px;
+            height: 240px;
+            perspective: 1000px;
+            cursor: pointer;
+            animation: fadeInDown 1s ease-out 1s both;
+        }
+        .card-wrapper:nth-child(2) {
+            animation-delay: 1.15s;
+        }
+        .card-wrapper:nth-child(3) {
+            animation-delay: 1.3s;
+        }
+        .card-inner {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+            transform-style: preserve-3d;
+            will-change: transform;
+        }
+        .card-wrapper.flipped .card-inner {
+            transform: rotateY(180deg);
+        }
+        .card-face {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px 16px;
+            box-shadow: var(--shadow-card);
+            transition: box-shadow 0.4s;
+        }
+        .card-face:hover {
+            box-shadow: 0 18px 50px rgba(180, 60, 80, 0.3);
+        }
+        .card-front {
+            background: linear-gradient(145deg, #ffffff, #fff5f8);
+            border: 2px solid #ffe0e8;
+            z-index: 2;
+        }
+        .card-front .card-emoji {
+            font-size: 56px;
+            margin-bottom: 10px;
+            animation: bounceGentle 2s ease-in-out infinite;
+        }
+        @keyframes bounceGentle {
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-14px);
+            }
+        }
+        .card-front .card-label {
+            font-size: 0.95rem;
+            color: var(--rose);
+            letter-spacing: 2px;
+            font-weight: bold;
+        }
+        .card-front .card-hint {
+            font-size: 0.7rem;
+            color: #c9a0ad;
+            margin-top: 6px;
+            letter-spacing: 1px;
+        }
+        .card-back {
+            background: linear-gradient(145deg, #fff8fa, #ffeff4);
+            border: 2px solid #ffd6e3;
+            transform: rotateY(180deg);
+            text-align: center;
+            gap: 6px;
+        }
+        .card-back .back-emoji {
+            font-size: 36px;
+        }
+        .card-back .back-text {
+            font-size: 0.85rem;
+            color: var(--text-dark);
+            line-height: 1.5;
+            letter-spacing: 1px;
+        }
+        .card-back .back-highlight {
+            display: inline-block;
+            background: #ffe0ea;
+            padding: 3px 10px;
+            border-radius: 12px;
+            font-weight: bold;
+            color: var(--rose-dark);
+            font-size: 0.78rem;
+            letter-spacing: 2px;
+            margin-top: 2px;
+        }
+
+        /* ========== 蜡烛区 ========== */
+        .candles-section {
+            text-align: center;
+            padding: 20px 10px 10px;
+            animation: fadeInDown 1s ease-out 1.5s both;
+        }
+        .candles-label {
+            font-size: 0.9rem;
+            color: #b86b7e;
+            letter-spacing: 3px;
+            margin-bottom: 14px;
+        }
+        .candles-row {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            align-items: flex-end;
+        }
+        .candle-unit {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            cursor: pointer;
+            transition: transform 0.3s;
+            position: relative;
+        }
+        .candle-unit:hover {
+            transform: translateY(-6px);
+        }
+        .candle-unit:active {
+            transform: scale(0.94);
+        }
+        .candle-flame-container {
+            width: 32px;
+            height: 44px;
+            position: relative;
+            margin-bottom: -2px;
+            z-index: 2;
+        }
+        .candle-flame-svg {
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transform: scale(0.3);
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            filter: drop-shadow(0 0 10px rgba(255, 157, 60, 0.7));
+        }
+        .candle-unit.lit .candle-flame-svg {
+            opacity: 1;
+            transform: scale(1);
+            animation: flameFlicker 0.6s ease-in-out infinite alternate;
+        }
+        @keyframes flameFlicker {
+            0% {
+                transform: scale(1) rotate(-2deg);
+                filter: drop-shadow(0 0 12px rgba(255, 157, 60, 0.8));
+            }
+            100% {
+                transform: scale(1.08) rotate(2deg);
+                filter: drop-shadow(0 0 18px rgba(255, 180, 50, 0.95));
+            }
+        }
+        .candle-body {
+            width: 28px;
+            height: 60px;
+            background: linear-gradient(180deg, #fffef9 0%, #fdf5e6 30%, #f8e8d0 70%, #f0dcc0 100%);
+            border-radius: 6px 6px 4px 4px;
+            position: relative;
+            box-shadow: inset 0 4px 8px rgba(0, 0, 0, 0.05), 0 6px 18px rgba(180, 120, 80, 0.25);
+            transition: all 0.4s;
+            overflow: hidden;
+        }
+        .candle-body::after {
+            content: '';
+            position: absolute;
+            top: 8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 3px;
+            height: 20px;
+            background: #e8d5c0;
+            border-radius: 2px;
+            opacity: 0.5;
+        }
+        .candle-unit.lit .candle-body {
+            box-shadow: inset 0 4px 8px rgba(0, 0, 0, 0.05), 0 6px 22px rgba(255, 157, 60, 0.35);
+        }
+        .candle-emoji-decor {
+            font-size: 16px;
+            margin-top: 4px;
+            transition: transform 0.4s;
+        }
+        .candle-unit.lit .candle-emoji-decor {
+            animation: bounceGentle 1s ease-in-out infinite;
+        }
+
+        /* ========== 留言便签区 ========== */
+        .note-section {
+            text-align: center;
+            padding: 20px 10px;
+            animation: fadeInDown 1s ease-out 1.8s both;
+        }
+        .note-paper {
+            display: inline-block;
+            background: #fffef9;
+            border-radius: 8px;
+            padding: 18px 22px;
+            box-shadow: var(--shadow-soft), 0 0 0 1px #f5e8dc;
+            position: relative;
+            max-width: 420px;
+            width: 90%;
+            text-align: left;
+            transform: rotate(-0.3deg);
+            transition: transform 0.4s;
+        }
+        .note-paper:hover {
+            transform: rotate(0deg) translateY(-3px);
+            box-shadow: 0 14px 38px rgba(180, 120, 80, 0.22), 0 0 0 1px #f0dcc8;
+        }
+        .note-paper::before {
+            content: '📌';
+            position: absolute;
+            top: -18px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 28px;
+            filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.2));
+            animation: pinWiggle 3s ease-in-out infinite;
+        }
+        @keyframes pinWiggle {
+            0%,
+            100% {
+                transform: translateX(-50%) rotate(-2deg);
+            }
+            50% {
+                transform: translateX(-50%) rotate(2deg);
+            }
+        }
+        .note-textarea {
+            width: 100%;
+            border: 1.5px dashed #e8d0d8;
+            border-radius: 6px;
+            padding: 12px;
+            font-family: inherit;
+            font-size: 0.9rem;
+            resize: vertical;
+            min-height: 70px;
+            background: #fffdfb;
+            color: var(--text-dark);
+            letter-spacing: 1px;
+            line-height: 1.6;
+            transition: border-color 0.3s, box-shadow 0.3s;
+            outline: none;
+        }
+        .note-textarea:focus {
+            border-color: var(--rose);
+            box-shadow: 0 0 0 4px rgba(231, 84, 128, 0.08);
+        }
+        .note-textarea::placeholder {
+            color: #d4b8c2;
+            letter-spacing: 2px;
+        }
+        .note-submit {
+            margin-top: 10px;
+            display: inline-block;
+            background: var(--rose);
+            color: #fff;
+            border: none;
+            padding: 10px 28px;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            letter-spacing: 2px;
+            font-family: inherit;
+            transition: all 0.35s;
+            box-shadow: 0 6px 20px rgba(231, 84, 128, 0.3);
+        }
+        .note-submit:hover {
+            background: var(--rose-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 28px rgba(231, 84, 128, 0.4);
+        }
+        .note-submit:active {
+            transform: scale(0.95);
+            box-shadow: 0 4px 14px rgba(231, 84, 128, 0.35);
+        }
+        .saved-messages {
+            margin-top: 16px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            justify-content: center;
+        }
+        .saved-msg-tag {
+            background: #fff0f5;
+            border: 1px solid #ffd6e3;
+            border-radius: 20px;
+            padding: 6px 16px;
+            font-size: 0.8rem;
+            color: var(--rose-dark);
+            letter-spacing: 1px;
+            animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            max-width: 180px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        @keyframes popIn {
+            from {
+                transform: scale(0);
+                opacity: 0;
+            }
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        /* ========== 底部花束互动 ========== */
+        .bouquet-section {
+            text-align: center;
+            padding: 20px 10px 30px;
+            animation: fadeInDown 1s ease-out 2s both;
+        }
+        .bouquet-container {
+            display: inline-flex;
+            gap: 10px;
+            font-size: 48px;
+            cursor: pointer;
+            transition: transform 0.3s;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .bouquet-container:hover {
+            transform: scale(1.06);
+        }
+        .bouquet-flower {
+            display: inline-block;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: pointer;
+            animation: swayFlower 3s ease-in-out infinite;
+            position: relative;
+        }
+        .bouquet-flower:nth-child(1) {
+            animation-delay: 0s;
+        }
+        .bouquet-flower:nth-child(2) {
+            animation-delay: 0.4s;
+        }
+        .bouquet-flower:nth-child(3) {
+            animation-delay: 0.8s;
+        }
+        .bouquet-flower:nth-child(4) {
+            animation-delay: 1.2s;
+        }
+        .bouquet-flower:nth-child(5) {
+            animation-delay: 1.6s;
+        }
+        @keyframes swayFlower {
+            0%,
+            100% {
+                transform: rotate(-4deg) translateY(0);
+            }
+            25% {
+                transform: rotate(4deg) translateY(-8px);
+            }
+            50% {
+                transform: rotate(-3deg) translateY(2px);
+            }
+            75% {
+                transform: rotate(5deg) translateY(-5px);
+            }
+        }
+        .bouquet-flower:active {
+            transform: scale(1.4) rotate(20deg) !important;
+            animation: none !important;
+        }
+        .bouquet-hint {
+            font-size: 0.75rem;
+            color: #c9a0ad;
+            letter-spacing: 2px;
+            margin-top: 8px;
+        }
+        .petal-burst {
+            position: fixed;
+            pointer-events: none;
+            z-index: 100;
+            font-size: 22px;
+            animation: petalBurstOut 1.2s ease-out forwards;
+        }
+        @keyframes petalBurstOut {
+            0% {
+                opacity: 1;
+                transform: translate(0, 0) scale(0.5) rotate(0deg);
+            }
+            100% {
+                opacity: 0;
+                transform: translate(var(--dx), var(--dy)) scale(1.4) rotate(var(--rot));
+            }
+        }
+
+        /* ========== 响应式 ========== */
+        @media (max-width: 600px) {
+            .cards-row {
+                gap: 12px;
+            }
+            .card-wrapper {
+                flex: 1 1 130px;
+                max-width: 160px;
+                min-width: 110px;
+                height: 200px;
+            }
+            .card-front .card-emoji {
+                font-size: 40px;
+            }
+            .card-front .card-label {
+                font-size: 0.8rem;
+            }
+            .card-back .back-text {
+                font-size: 0.7rem;
+            }
+            .candles-row {
+                gap: 12px;
+            }
+            .candle-body {
+                width: 22px;
+                height: 48px;
+            }
+            .candle-flame-container {
+                width: 24px;
+                height: 34px;
+            }
+            .bouquet-container {
+                font-size: 36px;
+                gap: 6px;
+            }
+            .main-title {
+                font-size: 1.6rem;
+                letter-spacing: 2px;
+            }
+            .note-paper {
+                width: 95%;
+                padding: 14px 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Canvas 花瓣背景 -->
+    <canvas id="petalCanvas"></canvas>
+
+    <!-- 点击爱心层 -->
+    <div class="click-hearts-layer" id="clickHeartsLayer"></div>
+
+    <!-- 主内容 -->
+    <div class="main-container">
+
+        <!-- 花环装饰 -->
+        <div class="floral-garland">
+            <span>🌺</span><span>🌸</span><span>🌷</span><span>💐</span><span>🌻</span><span>🌼</span><span>🌺</span>
+        </div>
+
+        <!-- 标题 -->
+        <div class="title-section">
+            <p class="subtitle-small">✿ 感 恩 母 亲 节 ✿</p>
+            <h1 class="main-title" id="typewriterTitle">
+                <span id="typewriterText"></span><span class="cursor-blink" id="cursorSpan"></span>
+            </h1>
+            <span class="title-glow">—— 2026年5月10日 · 献给最爱的妈妈 ——</span>
+        </div>
+
+        <!-- 装饰分隔线 -->
+        <div class="divider-flowers">💗 ✦ 💗 ✦ 💗</div>
+
+        <!-- 翻转卡片 -->
+        <div class="cards-row" id="cardsRow">
+            <!-- 卡片1 -->
+            <div class="card-wrapper" onclick="flipCard(this)">
+                <div class="card-inner">
+                    <div class="card-face card-front">
+                        <span class="card-emoji">🤱</span>
+                        <span class="card-label">温暖的怀抱</span>
+                        <span class="card-hint">点击翻开</span>
+                    </div>
+                    <div class="card-face card-back">
+                        <span class="back-emoji">💕</span>
+                        <p class="back-text">从蹒跚学步到展翅高飞<br>您的怀抱永远是最温暖的港湾</p>
+                        <span class="back-highlight">谢谢妈妈</span>
+                    </div>
+                </div>
+            </div>
+            <!-- 卡片2 -->
+            <div class="card-wrapper" onclick="flipCard(this)">
+                <div class="card-inner">
+                    <div class="card-face card-front">
+                        <span class="card-emoji">🍲</span>
+                        <span class="card-label">家的味道</span>
+                        <span class="card-hint">点击翻开</span>
+                    </div>
+                    <div class="card-face card-back">
+                        <span class="back-emoji">🥟</span>
+                        <p class="back-text">每一餐饭菜里<br>都藏着您说不出口的爱与牵挂</p>
+                        <span class="back-highlight">家的味道</span>
+                    </div>
+                </div>
+            </div>
+            <!-- 卡片3 -->
+            <div class="card-wrapper" onclick="flipCard(this)">
+                <div class="card-inner">
+                    <div class="card-face card-front">
+                        <span class="card-emoji">💌</span>
+                        <span class="card-label">无尽的爱</span>
+                        <span class="card-hint">点击翻开</span>
+                    </div>
+                    <div class="card-face card-back">
+                        <span class="back-emoji">🌟</span>
+                        <p class="back-text">世间最无私的情感<br>便是母亲对孩子的爱</p>
+                        <span class="back-highlight">永远爱您</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 蜡烛区 -->
+        <div class="candles-section">
+            <p class="candles-label">🕯️ 点亮蜡烛 · 为妈妈祈福 🕯️</p>
+            <div class="candles-row" id="candlesRow">
+                <div class="candle-unit" onclick="toggleCandle(this)" data-label="健康">
+                    <div class="candle-flame-container">
+                        <svg class="candle-flame-svg" viewBox="0 0 40 56">
+                            <ellipse cx="20" cy="28" rx="8" ry="16" fill="#ff9d3c" opacity="0.9"/>
+                            <ellipse cx="20" cy="20" rx="5" ry="10" fill="#ffb84d"/>
+                            <ellipse cx="20" cy="12" rx="3" ry="6" fill="#ffdf80"/>
+                            <ellipse cx="20" cy="6" rx="1.5" ry="3" fill="#fffbe6"/>
+                        </svg>
+                    </div>
+                    <div class="candle-body"></div>
+                    <span class="candle-emoji-decor">💚</span>
+                </div>
+                <div class="candle-unit" onclick="toggleCandle(this)" data-label="平安">
+                    <div class="candle-flame-container">
+                        <svg class="candle-flame-svg" viewBox="0 0 40 56">
+                            <ellipse cx="20" cy="28" rx="8" ry="16" fill="#ff9d3c" opacity="0.9"/>
+                            <ellipse cx="20" cy="20" rx="5" ry="10" fill="#ffb84d"/>
+                            <ellipse cx="20" cy="12" rx="3" ry="6" fill="#ffdf80"/>
+                            <ellipse cx="20" cy="6" rx="1.5" ry="3" fill="#fffbe6"/>
+                        </svg>
+                    </div>
+                    <div class="candle-body"></div>
+                    <span class="candle-emoji-decor">🕊️</span>
+                </div>
+                <div class="candle-unit" onclick="toggleCandle(this)" data-label="幸福">
+                    <div class="candle-flame-container">
+                        <svg class="candle-flame-svg" viewBox="0 0 40 56">
+                            <ellipse cx="20" cy="28" rx="8" ry="16" fill="#ff9d3c" opacity="0.9"/>
+                            <ellipse cx="20" cy="20" rx="5" ry="10" fill="#ffb84d"/>
+                            <ellipse cx="20" cy="12" rx="3" ry="6" fill="#ffdf80"/>
+                            <ellipse cx="20" cy="6" rx="1.5" ry="3" fill="#fffbe6"/>
+                        </svg>
+                    </div>
+                    <div class="candle-body"></div>
+                    <span class="candle-emoji-decor">💖</span>
+                </div>
+                <div class="candle-unit" onclick="toggleCandle(this)" data-label="长寿">
+                    <div class="candle-flame-container">
+                        <svg class="candle-flame-svg" viewBox="0 0 40 56">
+                            <ellipse cx="20" cy="28" rx="8" ry="16" fill="#ff9d3c" opacity="0.9"/>
+                            <ellipse cx="20" cy="20" rx="5" ry="10" fill="#ffb84d"/>
+                            <ellipse cx="20" cy="12" rx="3" ry="6" fill="#ffdf80"/>
+                            <ellipse cx="20" cy="6" rx="1.5" ry="3" fill="#fffbe6"/>
+                        </svg>
+                    </div>
+                    <div class="candle-body"></div>
+                    <span class="candle-emoji-decor">🎋</span>
+                </div>
+                <div class="candle-unit" onclick="toggleCandle(this)" data-label="快乐">
+                    <div class="candle-flame-container">
+                        <svg class="candle-flame-svg" viewBox="0 0 40 56">
+                            <ellipse cx="20" cy="28" rx="8" ry="16" fill="#ff9d3c" opacity="0.9"/>
+                            <ellipse cx="20" cy="20" rx="5" ry="10" fill="#ffb84d"/>
+                            <ellipse cx="20" cy="12" rx="3" ry="6" fill="#ffdf80"/>
+                            <ellipse cx="20" cy="6" rx="1.5" ry="3" fill="#fffbe6"/>
+                        </svg>
+                    </div>
+                    <div class="candle-body"></div>
+                    <span class="candle-emoji-decor">😊</span>
+                </div>
+            </div>
+            <p style="font-size:0.75rem;color:#c9a0ad;margin-top:8px;letter-spacing:1px;" id="candleStatus">
+                点击蜡烛点亮它们吧 ✨
+            </p>
+        </div>
+
+        <!-- 留言便签 -->
+        <div class="note-section">
+            <div class="note-paper">
+                <textarea class="note-textarea" id="noteTextarea"
+            placeholder="写下想对妈妈说的话……✍️" rows="3"></textarea>
+            <button class="note-submit" onclick="saveMessage()">
+                💝 留下祝福
+            </button>
+            <div class="saved-messages" id="savedMessages"></div>
+        </div>
+    </div>
+
+    <!-- 底部花束互动 -->
+    <div class="bouquet-section">
+        <p style="font-size:0.85rem;color:#b86b7e;letter-spacing:2px;margin-bottom:10px;">
+            点击花朵，为妈妈撒下花瓣雨 🌸
+        </p>
+        <div class="bouquet-container" id="bouquetContainer">
+            <span class="bouquet-flower" onclick="burstPetals(event, '🌸')">🌸</span>
+            <span class="bouquet-flower" onclick="burstPetals(event, '🌺')">🌺</span>
+            <span class="bouquet-flower" onclick="burstPetals(event, '🌷')">🌷</span>
+            <span class="bouquet-flower" onclick="burstPetals(event, '💐')">💐</span>
+            <span class="bouquet-flower" onclick="burstPetals(event, '🌻')">🌻</span>
+        </div>
+        <p class="bouquet-hint">💗 每一朵花都代表一份爱 💗</p>
+    </div>
+
+    <!-- 底部祝福语 -->
+    <div style="text-align:center;padding:10px 0 30px;color:#c97a8e;letter-spacing:2px;font-size:0.85rem;animation:fadeInDown 1s ease-out 2.3s both;">
+        ✨ 妈妈，您辛苦了！母亲节快乐！✨
+    </div>
+</div>
+
+<script>
+    (function() {
+        // ==================== Canvas 花瓣背景 ====================
+        const canvas = document.getElementById('petalCanvas');
+        const ctx = canvas.getContext('2d');
+        let petals = [];
+        const MAX_PETALS = 55;
+        let canvasW, canvasH;
+
+        function resizeCanvas() {
+            canvasW = window.innerWidth;
+            canvasH = window.innerHeight;
+            canvas.width = canvasW;
+            canvas.height = canvasH;
+        }
+        resizeCanvas();
+        window.addEventListener('resize', () => {
+            resizeCanvas();
+            // 重新分布花瓣
+            petals.forEach(p => {
+                if (p.y > canvasH) p.y = canvasH * Math.random();
+                if (p.x > canvasW) p.x = canvasW * Math.random();
+            });
+        });
+
+        // 花瓣颜色池
+        const petalColors = [
+            '#ffb7c5', '#ffc0cb', '#ffd1dc', '#ff9aa2',
+            '#f8a5b8', '#ffccd5', '#ffe0e8', '#f4c2d0',
+            '#ffb3c6', '#ffd6e0', '#fec5d0', '#ffc8d6'
+        ];
+
+        function createPetal(startFromTop = true) {
+            return {
+                x: Math.random() * canvasW,
+                y: startFromTop ? -30 - Math.random() * 100 : Math.random() * canvasH,
+                size: 6 + Math.random() * 14,
+                speedY: 0.5 + Math.random() * 1.8,
+                speedX: -0.4 + Math.random() * 0.8,
+                rotation: Math.random() * Math.PI * 2,
+                rotationSpeed: (Math.random() - 0.5) * 0.03,
+                opacity: 0.4 + Math.random() * 0.5,
+                color: petalColors[Math.floor(Math.random() * petalColors.length)],
+                swayPhase: Math.random() * Math.PI * 2,
+                swayAmp: 0.3 + Math.random() * 0.9,
+            };
+        }
+
+        // 初始化花瓣
+        for (let i = 0; i < MAX_PETALS; i++) {
+            petals.push(createPetal(false));
+        }
+
+        function drawPetal(p) {
+            ctx.save();
+            ctx.translate(p.x, p.y);
+            ctx.rotate(p.rotation);
+            ctx.globalAlpha = p.opacity;
+            ctx.fillStyle = p.color;
+            // 画椭圆花瓣
+            ctx.beginPath();
+            ctx.ellipse(0, 0, p.size * 0.55, p.size * 0.35, 0, 0, Math.PI * 2);
+            ctx.fill();
+            // 加一点高光
+            ctx.fillStyle = 'rgba(255,255,255,0.35)';
+            ctx.beginPath();
+            ctx.ellipse(-p.size * 0.12, -p.size * 0.08, p.size * 0.2, p.size * 0.12, 0, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+        }
+
+        function updatePetals() {
+            for (let i = 0; i < petals.length; i++) {
+                const p = petals[i];
+                p.swayPhase += 0.015;
+                const sway = Math.sin(p.swayPhase) * p.swayAmp;
+                p.x += p.speedX + sway;
+                p.y += p.speedY;
+                p.rotation += p.rotationSpeed;
+                // 循环
+                if (p.y > canvasH + 40) {
+                    p.y = -40;
+                    p.x = Math.random() * canvasW;
+                }
+                if (p.x > canvasW + 40) p.x = -40;
+                if (p.x < -40) p.x = canvasW + 40;
+            }
+        }
+
+        function drawAllPetals() {
+            ctx.clearRect(0, 0, canvasW, canvasH);
+            for (const p of petals) {
+                drawPetal(p);
+            }
+        }
+
+        function animateCanvas() {
+            updatePetals();
+            drawAllPetals();
+            requestAnimationFrame(animateCanvas);
+        }
+        animateCanvas();
+
+        // ==================== 点击产生爱心 ====================
+        const clickHeartsLayer = document.getElementById('clickHeartsLayer');
+        const heartEmojis = ['❤️', '💕', '💗', '💖', '💝', '💘', '💓', '🩷', '💞', '♥️'];
+
+        document.addEventListener('click', function(e) {
+            // 排除一些交互元素内的点击（可选，但保留也无妨）
+            const heart = document.createElement('span');
+            heart.className = 'click-heart';
+            heart.textContent = heartEmojis[Math.floor(Math.random() * heartEmojis.length)];
+            heart.style.left = e.clientX - 18 + 'px';
+            heart.style.top = e.clientY - 18 + 'px';
+            heart.style.fontSize = (22 + Math.random() * 28) + 'px';
+            heart.style.animationDuration = (1.6 + Math.random() * 1.8) + 's';
+            clickHeartsLayer.appendChild(heart);
+
+            // 动画结束后移除
+            heart.addEventListener('animationend', () => {
+                heart.remove();
+            });
+            // 兜底清理
+            setTimeout(() => {
+                if (heart.parentNode) heart.remove();
+            }, 2500);
+        });
+
+        // ==================== 打字机效果 ====================
+        const typewriterTextEl = document.getElementById('typewriterText');
+        const cursorSpan = document.getElementById('cursorSpan');
+        const fullText = '妈妈，母亲节快乐！';
+        let charIndex = 0;
+        let typingStarted = false;
+        let typingFinished = false;
+
+        function typeNextChar() {
+            if (charIndex < fullText.length) {
+                typewriterTextEl.textContent += fullText.charAt(charIndex);
+                charIndex++;
+                const delay = 80 + Math.random() * 100;
+                setTimeout(typeNextChar, delay);
+            } else {
+                typingFinished = true;
+                // 光标保持闪烁一段时间后隐藏
+                setTimeout(() => {
+                    cursorSpan.style.opacity = '0';
+                    cursorSpan.style.transition = 'opacity 1s';
+                }, 3000);
+            }
+        }
+
+        // 使用 IntersectionObserver 或直接延迟启动
+        setTimeout(() => {
+            if (!typingStarted) {
+                typingStarted = true;
+                typeNextChar();
+            }
+        }, 600);
+
+        // 如果用户点击标题区域，加速完成
+        document.getElementById('typewriterTitle').addEventListener('click', function() {
+            if (!typingFinished && typingStarted) {
+                // 快速完成
+                typewriterTextEl.textContent = fullText;
+                charIndex = fullText.length;
+                typingFinished = true;
+                setTimeout(() => {
+                    cursorSpan.style.opacity = '0';
+                    cursorSpan.style.transition = 'opacity 1s';
+                }, 2000);
+            }
+        });
+
+        // ==================== 翻转卡片 ====================
+        function flipCard(wrapper) {
+            wrapper.classList.toggle('flipped');
+            // 添加一点触觉反馈的感觉（视觉上的微小震动）
+            wrapper.style.transition = 'transform 0.08s';
+            wrapper.style.transform = 'scale(0.96)';
+            setTimeout(() => {
+                wrapper.style.transform = 'scale(1)';
+                wrapper.style.transition = 'transform 0.3s';
+            }, 80);
+        }
+        // 暴露到全局
+        window.flipCard = flipCard;
+
+        // ==================== 蜡烛互动 ====================
+        function toggleCandle(unit) {
+            unit.classList.toggle('lit');
+            updateCandleStatus();
+            // 点亮时产生温暖光晕的临时效果
+            if (unit.classList.contains('lit')) {
+                const flameContainer = unit.querySelector('.candle-flame-container');
+                if (flameContainer) {
+                    flameContainer.style.transform = 'scale(1.3)';
+                    setTimeout(() => { flameContainer.style.transform = ''; }, 300);
+                }
+            }
+        }
+
+        function updateCandleStatus() {
+            const allCandles = document.querySelectorAll('.candle-unit');
+            const litCount = document.querySelectorAll('.candle-unit.lit').length;
+            const statusEl = document.getElementById('candleStatus');
+            const labels = [];
+            document.querySelectorAll('.candle-unit.lit').forEach(u => {
+                labels.push(u.getAttribute('data-label'));
+            });
+            if (litCount === 0) {
+                statusEl.textContent = '点击蜡烛点亮它们吧 ✨';
+            } else if (litCount === allCandles.length) {
+                statusEl.textContent = '🎉 全部点亮！愿妈妈 ' + labels.join('、') + ' 永驻！';
+            } else {
+                statusEl.textContent = '已点亮 ' + litCount + ' 根蜡烛：' + labels.join('、') + ' 💫';
+            }
+        }
+        window.toggleCandle = toggleCandle;
+
+        // ==================== 留言便签 ====================
+        function saveMessage() {
+            const textarea = document.getElementById('noteTextarea');
+            const msg = textarea.value.trim();
+            if (!msg) {
+                textarea.style.borderColor = '#e74c3c';
+                textarea.style.boxShadow = '0 0 0 4px rgba(231,76,60,0.1)';
+                setTimeout(() => {
+                    textarea.style.borderColor = '#e8d0d8';
+                    textarea.style.boxShadow = '';
+                }, 800);
+                // 轻微震动
+                textarea.style.transform = 'translateX(-4px)';
+                setTimeout(() => { textarea.style.transform = 'translateX(4px)'; }, 60);
+                setTimeout(() => { textarea.style.transform = 'translateX(-3px)'; }, 120);
+                setTimeout(() => { textarea.style.transform = ''; }, 180);
+                return;
+            }
+            const savedContainer = document.getElementById('savedMessages');
+            const tag = document.createElement('span');
+            tag.className = 'saved-msg-tag';
+            tag.textContent = '💬 ' + msg;
+            tag.title = msg;
+            savedContainer.appendChild(tag);
+            textarea.value = '';
+            textarea.style.borderColor = '#4ecb71';
+            textarea.style.boxShadow = '0 0 0 4px rgba(78,203,113,0.12)';
+            setTimeout(() => {
+                textarea.style.borderColor = '#e8d0d8';
+                textarea.style.boxShadow = '';
+            }, 1200);
+
+            // 如果超过6个，移除最早的
+            const tags = savedContainer.querySelectorAll('.saved-msg-tag');
+            if (tags.length > 8) {
+                tags[0].remove();
+            }
+
+            // 触发一个小爱心
+            const noteSection = document.querySelector('.note-paper');
+            const rect = noteSection.getBoundingClientRect();
+            const cx = rect.left + rect.width / 2;
+            const cy = rect.top;
+            const fakeEvent = { clientX: cx, clientY: cy };
+            document.dispatchEvent(new MouseEvent('click', { clientX: cx, clientY: cy }));
+        }
+        window.saveMessage = saveMessage;
+
+        // 回车提交
+        document.getElementById('noteTextarea').addEventListener('keydown', function(e) {
+            if (e.key === 'Enter' && !e.shiftKey) {
+                e.preventDefault();
+                saveMessage();
+            }
+        });
+
+        // ==================== 花瓣爆发效果 ====================
+        function burstPetals(event, emoji) {
+            event.stopPropagation();
+            const cx = event.clientX;
+            const cy = event.clientY;
+            const count = 10 + Math.floor(Math.random() * 8);
+            for (let i = 0; i < count; i++) {
+                const petal = document.createElement('span');
+                petal.className = 'petal-burst';
+                petal.textContent = emoji;
+                petal.style.left = cx + 'px';
+                petal.style.top = cy + 'px';
+                const angle = Math.random() * Math.PI * 2;
+                const distance = 50 + Math.random() * 100;
+                petal.style.setProperty('--dx', Math.cos(angle) * distance + 'px');
+                petal.style.setProperty('--dy', Math.sin(angle) * distance - 40 - Math.random() * 60 + 'px');
+                petal.style.setProperty('--rot', (Math.random() - 0.5) * 360 + 'deg');
+                petal.style.animationDuration = (0.8 + Math.random() * 1.4) + 's';
+                document.body.appendChild(petal);
+                petal.addEventListener('animationend', () => petal.remove());
+                setTimeout(() => { if (petal.parentNode) petal.remove(); }, 2000);
+            }
+            // 同时也触发爱心
+            document.dispatchEvent(new MouseEvent('click', { clientX: cx, clientY: cy }));
+        }
+        window.burstPetals = burstPetals;
+
+        // ==================== 初始化：自动点亮第一根蜡烛 ====================
+        setTimeout(() => {
+            const firstCandle = document.querySelector('.candle-unit');
+            if (firstCandle && !firstCandle.classList.contains('lit')) {
+                firstCandle.classList.add('lit');
+                updateCandleStatus();
+            }
+        }, 2000);
+
+        // ==================== 阻止Canvas上的点击穿透 ====================
+        // Canvas是pointer-events:none的，所以不需要额外处理
+
+        console.log('💐 母亲节快乐！愿天下所有的妈妈健康幸福！');
+        console.log('🌸 点击页面任意位置产生爱心 | 点击卡片翻转 | 点击蜡烛点亮 | 点击花朵撒花瓣');
+        console.log('✍️ 在便签上写下祝福，按回车或点击按钮保存');
+    })();
+</script>
+</body>
+</html>
+    </div>

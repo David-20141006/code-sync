@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>智能计算机</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #ffffff;
+            color: #000000;
+            line-height: 1.6;
+        }
+        pre {
+            background-color: #f5f5f5;
+            padding: 15px;
+            border-radius: 5px;
+            overflow-x: auto;
+            font-family: 'SF Mono', Monaco, 'Cascadia Code', 'Roboto Mono', Consolas, 'Courier New', monospace;
+        }
+        code {
+            background-color: #f5f5f5;
+            padding: 2px 4px;
+            border-radius: 3px;
+            font-family: 'SF Mono', Monaco, 'Cascadia Code', 'Roboto Mono', Consolas, 'Courier New', monospace;
+        }
+        h1, h2, h3, h4, h5, h6 {
+            margin-top: 20px;
+            margin-bottom: 10px;
+        }
+        p {
+            margin-bottom: 15px;
+        }
+        ul, ol {
+            margin-bottom: 15px;
+            padding-left: 20px;
+        }
+        blockquote {
+            border-left: 4px solid #ddd;
+            margin: 0;
+            padding-left: 15px;
+            color: #666;
+        }
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            margin-bottom: 15px;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: left;
+        }
+        th {
+            background-color: #f5f5f5;
+        }
+    </style>
+</head>
+<body>
+    <div id="content">
+        <!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>计算器 · 尊享版</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background: #f2f2f6;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+      padding: 16px;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .calculator {
+      width: 100%;
+      max-width: 360px;
+      background: #ffffff;
+      border-radius: 32px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.08), 0 6px 12px rgba(0,0,0,0.05);
+      padding: 0 20px 32px;
+      position: relative;
+    }
+    .header-row {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      padding: 18px 0 8px;
+      height: 40px;
+    }
+    .unsubscribed-badge {
+      background: rgba(142,142,147,0.12);
+      color: #6e6e73;
+      font-size: 13px;
+      font-weight: 500;
+      padding: 4px 14px;
+      border-radius: 20px;
+      letter-spacing: -0.2px;
+      border: 0.5px solid rgba(0,0,0,0.04);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      user-select: none;
+      transition: background 0.3s, color 0.3s;
+    }
+    .screen {
+      background: #f9f9fb;
+      border-radius: 20px;
+      padding: 18px 20px;
+      margin-bottom: 24px;
+      min-height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      font-size: 32px;
+      font-weight: 500;
+      color: #1d1d1f;
+      letter-spacing: -0.5px;
+      word-break: break-all;
+      text-align: right;
+      line-height: 1.2;
+      box-shadow: inset 0 1px 4px rgba(0,0,0,0.02);
+      border: 0.5px solid rgba(0,0,0,0.04);
+    }
+    .buttons {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+    .calc-btn {
+      background: #f5f5f7;
+      border: none;
+      border-radius: 20px;
+      font-size: 22px;
+      font-weight: 500;
+      color: #1d1d1f;
+      padding: 18px 0;
+      cursor: pointer;
+      transition: all 0.1s ease;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.02), 0 0 0 0.5px rgba(0,0,0,0.04);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      letter-spacing: -0.3px;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: manipulation;
+    }
+    .calc-btn:active {
+      transform: scale(0.95);
+      background: #e5e5ea;
+    }
+    .operator-btn {
+      background: #ff9f0a;
+      color: white;
+      font-weight: 600;
+      box-shadow: 0 2px 8px rgba(255,159,10,0.25);
+    }
+    .operator-btn:active { background: #e0860a; }
+    .equal-btn {
+      background: #0071e3;
+      color: white;
+      font-weight: 600;
+      box-shadow: 0 4px 12px rgba(0,113,227,0.3);
+    }
+    .equal-btn:active { background: #005bb5; }
+    .clear-btn { background: #ffffff; color: #ff3b30; font-weight: 600; }
+    .modal-overlay {
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(0,0,0,0.4);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      visibility: hidden;
+      opacity: 0;
+      transition: visibility 0.2s, opacity 0.2s ease;
+      padding: 20px;
+    }
+    .modal-overlay.active { visibility: visible; opacity: 1; }
+    .modal-card {
+      background: #ffffff;
+      border-radius: 28px;
+      padding: 28px 22px;
+      width: 100%;
+      max-width: 380px;
+      box-shadow: 0 30px 50px rgba(0,0,0,0.2), 0 10px 20px rgba(0,0,0,0.1);
+      transform: scale(0.9);
+      transition: transform 0.25s cubic-bezier(0.2,0.9,0.4,1);
+      max-height: 85vh;
+      overflow-y: auto;
+      text-align: center;
+      position: relative;
+    }
+    .active .modal-card { transform: scale(1); }
+    .modal-title { font-size: 22px; font-weight: 600; color: #1d1d1f; margin-bottom: 6px; }
+    .modal-subtitle { font-size: 14px; color: #8e8e93; margin-bottom: 20px; }
+    .plan-card {
+      background: #f9f9fb;
+      border-radius: 20px;
+      padding: 16px 18px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border: 1px solid rgba(0,0,0,0.04);
+      transition: background 0.15s, opacity 0.3s;
+      position: relative;
+    }
+    .plan-card.loading-price {
+      cursor: default;
+      opacity: 0.9;
+    }
+    .plan-card.loading-price:active { background: #f9f9fb; }
+    .plan-card:not(.loading-price) { cursor: pointer; }
+    .plan-card:not(.loading-price):active { background: #efeff1; }
+    .plan-info { flex: 1; text-align: left; }
+    .plan-name { font-weight: 600; font-size: 17px; color: #1d1d1f; }
+    .plan-desc { font-size: 13px; color: #6e6e73; margin-top: 4px; }
+    .plan-price {
+      font-weight: 700;
+      font-size: 18px;
+      color: #1d1d1f;
+      text-align: right;
+      margin-left: 10px;
+      min-width: 70px;
+    }
+    .plan-price small { font-size: 13px; font-weight: 500; color: #8e8e93; }
+    .price-skeleton {
+      display: inline-block;
+      width: 60px;
+      height: 18px;
+      background: #e5e5ea;
+      border-radius: 8px;
+      animation: shimmer 1.5s infinite;
+    }
+    @keyframes shimmer {
+      0% { opacity: 0.4; }
+      50% { opacity: 0.8; }
+      100% { opacity: 0.4; }
+    }
+    .badge-recommend {
+      background: #0071e3; color: white; font-size: 11px; font-weight: 600;
+      padding: 3px 10px; border-radius: 12px; position: absolute; top: -10px; right: 12px;
+    }
+    .action-row { display: flex; justify-content: space-between; gap: 12px; margin-top: 8px; }
+    .action-link {
+      background: transparent; border: 1px solid #dcdcde; padding: 12px 0;
+      border-radius: 20px; font-size: 15px; font-weight: 500; color: #0071e3;
+      cursor: pointer; flex: 1; text-align: center; transition: background 0.2s;
+    }
+    .action-link:active { background: #f0f0f5; }
+    .payment-input {
+      width: 100%; padding: 14px 18px; border-radius: 16px; border: 1px solid #dcdcde;
+      background: #f5f5f7; font-size: 16px; margin: 18px 0 12px; outline: none;
+      transition: border 0.15s; text-align: left;
+    }
+    .payment-input:focus { border-color: #0071e3; background: #ffffff; }
+    .btn-login {
+      background: #0071e3; color: white; border: none; width: 100%; padding: 16px;
+      border-radius: 20px; font-weight: 600; font-size: 18px; cursor: pointer;
+      transition: background 0.2s; margin-top: 8px;
+    }
+    .btn-login:active { background: #005bb5; }
+    .btn-login:disabled { background: #a1c9f0; cursor: not-allowed; }
+    .success-icon { font-size: 52px; display: block; margin-bottom: 10px; }
+    .loading-spinner {
+      display: inline-block; width: 24px; height: 24px;
+      border: 3px solid rgba(255,255,255,0.3); border-radius: 50%;
+      border-top-color: white; animation: spin 0.8s linear infinite;
+      margin-right: 8px; vertical-align: middle;
+    }
+    .loading-spinner-dark {
+      border: 3px solid rgba(0,0,0,0.1); border-top-color: #0071e3;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .close-modal-text { text-align: center; margin-top: 18px; color: #8e8e93; font-size: 14px; cursor: pointer; }
+    .skeleton-line {
+      height: 12px; background: #e5e5ea; border-radius: 6px; margin: 6px auto;
+      width: 70%;
+    }
+    .share-stats {
+      background: #f9f9fb; border-radius: 16px; padding: 16px; text-align: left;
+      margin: 12px 0; font-size: 14px; color: #1d1d1f;
+    }
+    .small-text { font-size: 13px; color: #6e6e73; }
+    .contact-email {
+      margin-top: 12px;
+      font-size: 13px;
+      color: #8e8e93;
+      background: #f5f5f7;
+      padding: 8px 12px;
+      border-radius: 12px;
+      word-break: break-all;
+    }
+    .close-x {
+      position: absolute;
+      top: 12px;
+      right: 18px;
+      font-size: 22px;
+      color: #8e8e93;
+      cursor: pointer;
+      line-height: 1;
+    }
+    .error-message {
+      color: #ff3b30;
+      font-size: 13px;
+      margin-top: 8px;
+      display: none;
+    }
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 18px;
+      margin-top: 16px;
+      font-size: 12px;
+      color: #8e8e93;
+    }
+    .footer-links span {
+      cursor: pointer;
+      text-decoration: underline;
+    }
+    .footer-links span:active { color: #0071e3; }
+  </style>
+</head>
+<body>
+  <div class="calculator">
+    <div class="header-row">
+      <span class="unsubscribed-badge" id="subscriptionBadge">未订阅</span>
+    </div>
+    <div class="screen" id="display">0</div>
+    <div class="buttons">
+      <button class="calc-btn clear-btn" data-action="clear">C</button>
+      <button class="calc-btn operator-btn" data-action="operator" data-value="/">÷</button>
+      <button class="calc-btn operator-btn" data-action="operator" data-value="*">×</button>
+      <button class="calc-btn operator-btn" data-action="operator" data-value="-">−</button>
+
+      <button class="calc-btn" data-action="number" data-value="7">7</button>
+      <button class="calc-btn" data-action="number" data-value="8">8</button>
+      <button class="calc-btn" data-action="number" data-value="9">9</button>
+      <button class="calc-btn operator-btn" data-action="operator" data-value="+">+</button>
+
+      <button class="calc-btn" data-action="number" data-value="4">4</button>
+      <button class="calc-btn" data-action="number" data-value="5">5</button>
+      <button class="calc-btn" data-action="number" data-value="6">6</button>
+      <button class="calc-btn equal-btn" data-action="equal">=</button>
+
+      <button class="calc-btn" data-action="number" data-value="1">1</button>
+      <button class="calc-btn" data-action="number" data-value="2">2</button>
+      <button class="calc-btn" data-action="number" data-value="3">3</button>
+      <button class="calc-btn" data-action="number" data-value="0" style="grid-column: span 2;">0</button>
+      <button class="calc-btn" data-action="number" data-value=".">.</button>
+    </div>
+  </div>
+
+  <!-- 订阅选择模态框 -->
+  <div class="modal-overlay" id="subscriptionModal">
+    <div class="modal-card">
+      <span class="close-x" id="closeSubscriptionX">✕</span>
+      <div class="modal-title">解锁完整计算力</div>
+      <div class="modal-subtitle">继续计算需要先订阅会员</div>
+      <div class="plan-card" data-plan="monthly">
+        <div class="plan-info"><div class="plan-name">月度会员</div><div class="plan-desc">基础计算额度 · 含广告</div></div>
+        <div class="plan-price"><span class="price-skeleton"></span></div>
+      </div>
+      <div class="plan-card" data-plan="quarterly">
+        <div class="plan-info"><div class="plan-name">季度会员</div><div class="plan-desc">标准计算额度 · 无广告</div></div>
+        <div class="plan-price"><span class="price-skeleton"></span></div>
+      </div>
+      <div class="plan-card" data-plan="yearly" style="border: 1.5px solid #0071e3;">
+        <div class="badge-recommend">热门</div>
+        <div class="plan-info"><div class="plan-name">年度会员</div><div class="plan-desc">高级计算额度 · 历史记录</div></div>
+        <div class="plan-price"><span class="price-skeleton"></span></div>
+      </div>
+      <div class="plan-card" data-plan="lifetime">
+        <div class="plan-info"><div class="plan-name">终身会员</div><div class="plan-desc">无限额度 · 尊贵标识</div></div>
+        <div class="plan-price"><span class="price-skeleton"></span></div>
+      </div>
+      <div class="plan-card" data-plan="max" style="background: #f2f2f7;">
+        <div class="plan-info"><div class="plan-name">✦ Max 终身会员</div><div class="plan-desc">全部Max功能 · 超大额度 · 无限历史 · 专属顾问 · 最高优先级算力</div></div>
+        <div class="plan-price"><span class="price-skeleton"></span></div>
+      </div>
+      <div class="action-row">
+        <div class="action-link" id="shareLink">📢 分享领会员</div>
+        <div class="action-link" id="redeemLink">🎟️ 使用兑换码</div>
+      </div>
+      <div class="close-modal-text" id="closeSubscription">取消并放弃计算</div>
+    </div>
+  </div>
+
+  <!-- 支付模态框（无加载动画，直接显示价格） -->
+  <div class="modal-overlay" id="paymentModal">
+    <div class="modal-card">
+      <span class="close-x" id="closePaymentX">✕</span>
+      <div class="modal-title" id="paymentTitle">智能计算器 · 订阅</div>
+      <div id="paymentContent">
+        <div class="modal-subtitle" id="selectedPlanDisplay">终身会员 ¥12,999</div>
+        <div style="font-size:14px; color:#6e6e73; margin-bottom:8px;">使用 Apple ID 登录以完成购买</div>
+        <input type="password" class="payment-input" placeholder="Apple ID 密码" id="applePasswordInput" autocomplete="off">
+        <button class="btn-login" id="confirmLoginBtn">登录</button>
+        <div class="footer-links">
+          <span id="restorePurchase">恢复购买</span>
+          <span id="contactUs">联系我们</span>
+          <span id="privacyPolicy">隐私政策</span>
+        </div>
+      </div>
+      <div class="close-modal-text" id="closePayment">取消</div>
+    </div>
+  </div>
+
+  <!-- 感谢模态框 -->
+  <div class="modal-overlay" id="thankYouModal">
+    <div class="modal-card" style="text-align: center;">
+      <span class="success-icon">🎉</span>
+      <div class="modal-title" id="thankYouTitle">感谢你的购买</div>
+      <div class="modal-subtitle" id="thankYouSubtitle">你已成功激活会员</div>
+      <button class="btn-login" id="backToCalcBtn">返回计算器</button>
+    </div>
+  </div>
+
+  <!-- 分享领会员弹窗 -->
+  <div class="modal-overlay" id="shareModal">
+    <div class="modal-card">
+      <span class="close-x" id="closeShareX">✕</span>
+      <div class="modal-title">分享领会员</div>
+      <div class="share-stats">
+        <p>📊 需要完成以下任务：</p>
+        <p>❤️ 1000 个赞</p>
+        <p>👁️ 1万 浏览量</p>
+        <p>⭐ 500 条好评</p>
+        <p class="small-text" style="margin-top:8px;">完成后联系下方邮箱领取「阅读会员」</p>
+      </div>
+      <div class="contact-email">📧 联系邮箱：xx@xx.com</div>
+      <button class="btn-login" id="fakeShareBtn" style="margin-top:16px;">我知道了</button>
+    </div>
+  </div>
+
+  <!-- 兑换码输入弹窗 -->
+  <div class="modal-overlay" id="redeemModal">
+    <div class="modal-card">
+      <span class="close-x" id="closeRedeemX">✕</span>
+      <div class="modal-title">输入兑换码</div>
+      <input type="text" class="payment-input" placeholder="请输入兑换码" id="redeemCodeInput" autocomplete="off">
+      <p class="error-message" id="redeemErrorMsg">兑换码无效</p>
+      <button class="btn-login" id="redeemSubmitBtn">兑换</button>
+      <div class="close-modal-text" id="closeRedeem">放弃兑换</div>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      // 计算器状态
+      const displayEl = document.getElementById('display');
+      let currentInput = '0';
+      let shouldResetInput = false;
+      let lastOperator = null;
+      let calculationLocked = false;
+      let pendingExpression = '';
+      let selectedPlan = { name: '终身会员', price: '¥12,999', type: 'lifetime' };
+
+      // DOM 元素
+      const subscriptionModal = document.getElementById('subscriptionModal');
+      const paymentModal = document.getElementById('paymentModal');
+      const thankYouModal = document.getElementById('thankYouModal');
+      const shareModal = document.getElementById('shareModal');
+      const redeemModal = document.getElementById('redeemModal');
+      const paymentTitle = document.getElementById('paymentTitle');
+      const selectedPlanDisplay = document.getElementById('selectedPlanDisplay');
+      const applePasswordInput = document.getElementById('applePasswordInput');
+      const confirmLoginBtn = document.getElementById('confirmLoginBtn');
+      const subscriptionBadge = document.getElementById('subscriptionBadge');
+      const thankYouTitle = document.getElementById('thankYouTitle');
+      const thankYouSubtitle = document.getElementById('thankYouSubtitle');
+      const redeemCodeInput = document.getElementById('redeemCodeInput');
+      const redeemSubmitBtn = document.getElementById('redeemSubmitBtn');
+      const redeemErrorMsg = document.getElementById('redeemErrorMsg');
+
+      // 价格与名称映射
+      const planPrices = {
+        monthly: '¥999<small>/月</small>',
+        quarterly: '¥2,999<small>/季</small>',
+        yearly: '¥8,999<small>/年</small>',
+        lifetime: '¥12,999',
+        max: '¥18,999'
+      };
+      const planNames = {
+        monthly: '月度会员',
+        quarterly: '季度会员',
+        yearly: '年度会员',
+        lifetime: '终身会员',
+        max: 'Max 终身会员'
+      };
+
+      // 检查是否已订阅
+      function isSubscribed() {
+        return subscriptionBadge.textContent.includes('已订阅');
+      }
+
+      function updateDisplay(value) { displayEl.textContent = value; }
+      function resetCalculator() {
+        currentInput = '0'; shouldResetInput = false; lastOperator = null; updateDisplay(currentInput);
+      }
+      function inputNumber(num) {
+        if (shouldResetInput) { currentInput = num; shouldResetInput = false; }
+        else if (currentInput === '0' && num !== '.') currentInput = num;
+        else if (currentInput.length < 14) currentInput += num;
+        updateDisplay(currentInput);
+      }
+      function inputDot() {
+        if (shouldResetInput) { currentInput = '0.'; shouldResetInput = false; updateDisplay(currentInput); return; }
+        if (!currentInput.includes('.')) { currentInput += '.'; updateDisplay(currentInput); }
+      }
+      function inputOperator(op) {
+        if (lastOperator !== null && !shouldResetInput) {
+          const parts = currentInput.split(/[+\-*/]/);
+          currentInput = (parts[0] || '0') + op;
+          lastOperator = op;
+          updateDisplay(currentInput);
+          return;
+        }
+        if (currentInput === '0' && op === '-') return;
+        currentInput += op;
+        lastOperator = op;
+        updateDisplay(currentInput);
+        shouldResetInput = false;
+      }
+      function parseExpression(exp) {
+        const match = exp.match(/^(\d+\.?\d*)([+\-*/])(\d+\.?\d*)$/);
+        return match ? { num1: parseFloat(match[1]), operator: match[2], num2: parseFloat(match[3]) } : null;
+      }
+      function computeRealResult(parsed) {
+        const { num1, operator, num2 } = parsed;
+        switch (operator) {
+          case '+': return num1 + num2;
+          case '-': return num1 - num2;
+          case '*': return num1 * num2;
+          case '/': return num2 === 0 ? Infinity : num1 / num2;
+          default: return NaN;
+        }
+      }
+      function generateDeviatedResult(real) {
+        if (!isFinite(real) || isNaN(real)) return Math.floor(Math.random() * 100) + 1;
+        let deviated;
+        do {
+          const offset = Math.floor(Math.random() * 21) - 10;
+          deviated = real + (offset === 0 ? 1 : offset);
+          deviated = Math.round(deviated * 10000) / 10000;
+        } while (deviated === real);
+        return deviated;
+      }
+
+      // 直接显示偏差结果（已订阅时使用）
+      function showDeviatedResult(expression) {
+        const parsed = parseExpression(expression);
+        if (parsed) {
+          const real = computeRealResult(parsed);
+          const finalResult = generateDeviatedResult(real);
+          currentInput = `${expression}=${finalResult}`;
+          updateDisplay(currentInput);
+          shouldResetInput = true;
+          lastOperator = null;
+        } else {
+          updateDisplay('错误');
+          shouldResetInput = true;
+        }
+      }
+
+      function showFinalResult() {
+        if (!pendingExpression) return;
+        showDeviatedResult(pendingExpression);
+        pendingExpression = '';
+        calculationLocked = false;
+      }
+
+      function setSubscribedBadge() {
+        subscriptionBadge.textContent = '已订阅';
+        subscriptionBadge.style.background = 'rgba(52,199,89,0.15)';
+        subscriptionBadge.style.color = '#2e7d32';
+      }
+
+      function showThankYouModal(plan) {
+        const type = plan.type || 'lifetime';
+        if (type === 'monthly' || type === 'quarterly' || type === 'yearly') {
+          thankYouTitle.textContent = '感谢你的订阅';
+          thankYouSubtitle.textContent = `你已成功订阅 ${plan.name}`;
+        } else {
+          thankYouTitle.textContent = '感谢你的购买';
+          thankYouSubtitle.textContent = `你已成功购买 ${plan.name}`;
+        }
+        thankYouModal.classList.add('active');
+      }
+
+      function handlePurchaseSuccess(plan) {
+        setSubscribedBadge();
+        showThankYouModal(plan);
+        document.getElementById('backToCalcBtn').onclick = function() {
+          thankYouModal.classList.remove('active');
+          showFinalResult();
+        };
+      }
+
+      // 显示订阅弹窗，并启动价格加载动画（仅首次）
+      function showSubscriptionWithLoading() {
+        const cards = document.querySelectorAll('#subscriptionModal .plan-card');
+        cards.forEach(card => {
+          card.classList.add('loading-price');
+          card.style.pointerEvents = 'none';
+        });
+        subscriptionModal.classList.add('active');
+        setTimeout(() => {
+          cards.forEach(card => {
+            const planType = card.dataset.plan;
+            const priceHTML = planPrices[planType] || '';
+            const priceEl = card.querySelector('.plan-price');
+            if (priceEl && priceHTML) {
+              priceEl.innerHTML = priceHTML;
+            }
+            card.classList.remove('loading-price');
+            card.style.pointerEvents = 'auto';
+          });
+        }, 2500);
+      }
+
+      function startSubscriptionFlow(expression) {
+        if (calculationLocked) return;
+        calculationLocked = true;
+        pendingExpression = expression;
+        showSubscriptionWithLoading();
+      }
+
+      // 打开支付界面（直接显示，绝不重复加载）
+      function openPaymentModal(plan) {
+        selectedPlan = plan;
+        selectedPlanDisplay.textContent = `${plan.name} ${plan.price}`;
+        paymentTitle.textContent = `智能计算器 · ${plan.name}`;
+        applePasswordInput.value = '';
+        paymentModal.classList.add('active');
+      }
+
+      function simulateLogin() {
+        const password = applePasswordInput.value.trim();
+        if (!password) { alert('请输入 Apple ID 密码'); return; }
+        confirmLoginBtn.disabled = true;
+        confirmLoginBtn.innerHTML = '<span class="loading-spinner"></span>验证中...';
+        setTimeout(() => {
+          confirmLoginBtn.disabled = false;
+          confirmLoginBtn.textContent = '登录';
+          paymentModal.classList.remove('active');
+          handlePurchaseSuccess(selectedPlan);
+        }, 1800);
+      }
+
+      function handleEqual() {
+        if (calculationLocked) return;
+        const expr = currentInput.trim();
+        if (!expr || expr === '0') return;
+        if (!parseExpression(expr)) { alert('请输入有效的算式，例如 1+1'); return; }
+
+        // 核心修复：如果已经订阅，直接显示错误结果，不弹订阅流程
+        if (isSubscribed()) {
+          showDeviatedResult(expr);
+          return;
+        }
+
+        // 未订阅则进入订阅购买流程
+        startSubscriptionFlow(expr);
+      }
+
+      // 计算器按钮事件
+      document.querySelector('.buttons').addEventListener('click', (e) => {
+        const btn = e.target.closest('button');
+        if (!btn || calculationLocked) return;
+        const action = btn.dataset.action;
+        if (action === 'number') {
+          btn.dataset.value === '.' ? inputDot() : inputNumber(btn.dataset.value);
+        } else if (action === 'operator') {
+          inputOperator(btn.dataset.value);
+        } else if (action === 'equal') {
+          handleEqual();
+        } else if (action === 'clear') {
+          resetCalculator();
+        }
+      });
+
+      // 订阅卡片点击（价格加载完成后才能点）
+      subscriptionModal.addEventListener('click', (e) => {
+        const card = e.target.closest('.plan-card');
+        if (!card || card.classList.contains('loading-price')) return;
+        const planType = card.dataset.plan;
+        const plan = {
+          name: planNames[planType],
+          price: planPrices[planType].replace(/<[^>]*>/g, ''),
+          type: planType
+        };
+        subscriptionModal.classList.remove('active');
+        openPaymentModal(plan);
+      });
+
+      // 关闭按钮
+      document.getElementById('closeSubscriptionX').addEventListener('click', ()=>{
+        subscriptionModal.classList.remove('active'); calculationLocked = false;
+      });
+      document.getElementById('closeSubscription').addEventListener('click', ()=>{
+        subscriptionModal.classList.remove('active'); calculationLocked = false;
+      });
+      document.getElementById('closePaymentX').addEventListener('click', ()=>{
+        paymentModal.classList.remove('active'); calculationLocked = false;
+      });
+      document.getElementById('closePayment').addEventListener('click', ()=>{
+        paymentModal.classList.remove('active'); calculationLocked = false;
+      });
+      document.getElementById('closeShareX').addEventListener('click', ()=> shareModal.classList.remove('active'));
+      document.getElementById('closeRedeemX').addEventListener('click', ()=> redeemModal.classList.remove('active'));
+      document.getElementById('closeRedeem').addEventListener('click', ()=> redeemModal.classList.remove('active'));
+
+      // 分享
+      document.getElementById('shareLink').addEventListener('click', ()=> shareModal.classList.add('active'));
+      document.getElementById('fakeShareBtn').addEventListener('click', ()=> shareModal.classList.remove('active'));
+
+      // 兑换码流程
+      document.getElementById('redeemLink').addEventListener('click', ()=> {
+        redeemCodeInput.value = '';
+        redeemErrorMsg.style.display = 'none';
+        redeemModal.classList.add('active');
+      });
+      redeemSubmitBtn.addEventListener('click', function() {
+        const code = redeemCodeInput.value.trim();
+        if (!code) {
+          redeemErrorMsg.textContent = '请输入兑换码';
+          redeemErrorMsg.style.display = 'block';
+          return;
+        }
+        redeemSubmitBtn.disabled = true;
+        redeemSubmitBtn.innerHTML = '<span class="loading-spinner"></span>验证中...';
+        redeemErrorMsg.style.display = 'none';
+        setTimeout(() => {
+          redeemSubmitBtn.disabled = false;
+          redeemSubmitBtn.textContent = '兑换';
+          if (code === '123456') {
+            redeemModal.classList.remove('active');
+            subscriptionModal.classList.remove('active');
+            const freePlan = { name: '免费会员', price: '¥0', type: 'free' };
+            handlePurchaseSuccess(freePlan);
+          } else if (code === 'abcdefg') {
+            redeemModal.classList.remove('active');
+            subscriptionModal.classList.remove('active');
+            const cheapPlan = { name: 'Max 终身会员 (一分钱)', price: '¥0.01', type: 'max' };
+            handlePurchaseSuccess(cheapPlan);
+          } else {
+            redeemErrorMsg.textContent = '兑换码无效';
+            redeemErrorMsg.style.display = 'block';
+          }
+        }, 1500);
+      });
+
+      // 支付登录
+      confirmLoginBtn.addEventListener('click', simulateLogin);
+      applePasswordInput.addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') { e.preventDefault(); simulateLogin(); }
+      });
+
+      // 恢复购买：总是失败
+      document.getElementById('restorePurchase').addEventListener('click', ()=> {
+        alert('恢复购买失败');
+      });
+      document.getElementById('contactUs').addEventListener('click', ()=> alert('联系我们：xx@xx.com'));
+      document.getElementById('privacyPolicy').addEventListener('click', ()=> alert('隐私政策：我们不会真的收集您的数据。'));
+
+      // 遮罩关闭
+      subscriptionModal.addEventListener('click', (e) => {
+        if (e.target === subscriptionModal) { subscriptionModal.classList.remove('active'); calculationLocked = false; }
+      });
+      paymentModal.addEventListener('click', (e) => {
+        if (e.target === paymentModal) { paymentModal.classList.remove('active'); calculationLocked = false; }
+      });
+
+      updateDisplay('0');
+    })();
+  </script>
+</body>
+</html>
+    </div>
+    
+    <!-- App 推广浮窗 -->
+<style>
+  #app-promo {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 100px;
+    background: #fff;
+    border-top: 1px solid #ddd;
+    box-shadow: 0 -2px 8px rgba(0,0,0,0.1);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 16px;
+    font-family: sans-serif;
+    z-index: 9999;
+    box-sizing: border-box;
+  }
+  #app-promo img {
+    width: 64px;
+    height: 64px;
+    border-radius: 12px;
+    object-fit: cover;
+  }
+  #app-promo-content {
+    flex: 1;
+    margin-left: 12px;
+    padding-right: 8px;
+  }
+  #app-promo-title {
+    font-size: 16px;
+    font-weight: bold;
+    margin-bottom: 4px;
+    color: #333;
+  }
+  #app-promo-desc {
+    font-size: 14px;
+    color: #666;
+  }
+  #app-promo-close {
+    font-size: 24px;
+    color: #aaa;
+    cursor: pointer;
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px;
+    margin-left: 12px;
+    margin-right: 4px;
+    transition: background 0.2s;
+  }
+  #app-promo-close:active {
+    background: rgba(0,0,0,0.1);
+    border-radius: 50%;
+  }
+
+  @media (max-width: 480px) {
+    #app-promo {
+      height: 80px;
+      padding: 8px 12px;
+    }
+    #app-promo img {
+      width: 48px;
+      height: 48px;
+      border-radius: 8px;
+    }
+    #app-promo-title {
+      font-size: 15px;
+    }
+    #app-promo-desc {
+      font-size: 13px;
+    }
+    #app-promo-close {
+      font-size: 22px;
+      width: 40px;
+      height: 40px;
+    }
+  }
+</style>

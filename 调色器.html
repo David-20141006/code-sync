@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>新拟物化 多模式颜色查看器</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #e0e5ec;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .wrapper {
+            width: 460px;
+            max-width: 100%;
+            padding: 35px;
+            border-radius: 28px;
+            background: #e0e5ec;
+            box-shadow: 9px 9px 18px #b8c0ca, -9px -9px 18px #ffffff;
+        }
+
+        .color-preview {
+            width: 100%;
+            height: 140px;
+            border-radius: 20px;
+            margin-bottom: 30px;
+            background: #6395ff;
+            box-shadow: 10px 10px 20px #b0b9c3, -10px -10px 20px #ffffff;
+            transition: background 0.2s ease;
+        }
+
+        .input-row {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .input-box {
+            flex: 1;
+            padding: 16px 20px;
+            border-radius: 16px;
+            background: #e0e5ec;
+            box-shadow: inset 4px 4px 8px #b8c0ca, inset -4px -4px 8px #ffffff;
+        }
+
+        #colorInput {
+            width: 100%;
+            border: none;
+            outline: none;
+            background: transparent;
+            font-size: 16px;
+            color: #444;
+            text-transform: uppercase;
+            font-family: inherit;
+        }
+
+        .neumo-btn {
+            padding: 12px 16px;
+            border-radius: 12px;
+            border: none;
+            background: #e0e5ec;
+            box-shadow: 5px 5px 10px #b8c0ca, -5px -5px 10px #ffffff;
+            cursor: pointer;
+            font-size: 14px;
+            color: #555;
+            transition: all 0.2s ease;
+            white-space: nowrap;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+            font-family: inherit;
+        }
+
+        .neumo-btn:active {
+            box-shadow: inset 4px 4px 8px #b8c0ca, inset -4px -4px 8px #ffffff;
+        }
+
+        .slider-item {
+            margin: 20px 0;
+        }
+
+        .slider-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            gap: 10px;
+        }
+
+        .slider-header label {
+            font-size: 15px;
+            color: #555;
+            flex: 1;
+            white-space: nowrap;
+            font-weight: 500;
+        }
+
+        .sync-btn {
+            width: 44px;
+            height: 30px;
+            border-radius: 10px;
+            border: none;
+            background: #e0e5ec;
+            box-shadow: 3px 3px 6px #b8c0ca, -3px -3px 6px #ffffff;
+            cursor: pointer;
+            font-size: 11px;
+            color: #888;
+            transition: all 0.2s ease;
+            white-space: nowrap;
+            padding: 0;
+            line-height: 30px;
+            text-align: center;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+            flex-shrink: 0;
+            letter-spacing: 0.5px;
+            font-family: inherit;
+        }
+
+        .sync-btn:hover {
+            color: #666;
+        }
+
+        .sync-btn.active {
+            box-shadow: inset 3px 3px 6px #b8c0ca, inset -3px -3px 6px #ffffff;
+            background: #d4d9e2;
+            color: #4a80e5;
+            font-weight: 600;
+        }
+
+        input[type="range"] {
+            width: 100%;
+            height: 12px;
+            border-radius: 10px;
+            background: #e0e5ec;
+            outline: none;
+            box-shadow: inset 3px 3px 6px #b8c0ca, inset -3px -3px 6px #ffffff;
+            -webkit-appearance: none;
+            cursor: pointer;
+        }
+
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background: #e0e5ec;
+            box-shadow: 4px 4px 8px #b8c0ca, -4px -4px 8px #ffffff;
+            cursor: pointer;
+            transition: box-shadow 0.15s ease;
+        }
+
+        input[type="range"]::-webkit-slider-thumb:active {
+            box-shadow: inset 2px 2px 5px #b8c0ca, inset -2px -2px 5px #ffffff;
+        }
+
+        .color-text {
+            margin-top: 25px;
+            font-size: 16px;
+            color: #666;
+            text-align: center;
+            line-height: 1.8;
+            word-break: break-all;
+        }
+
+        .copy-buttons {
+            margin-top: 15px;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+    </style>
+</head>
+<body>
+    <div class="wrapper">
+        <div class="color-preview" id="preview"></div>
+
+        <div class="input-row">
+            <div class="input-box">
+                <input type="text" id="colorInput" placeholder="6位十六进制" autocomplete="off">
+            </div>
+            <button class="neumo-btn" id="switchMode">HEX</button>
+        </div>
+
+        <div class="slider-item">
+            <div class="slider-header">
+                <label id="lab1">R 红</label>
+                <button class="sync-btn" id="syncBtn1" data-index="0" title="开启后，与其它开启同步的滑块联动">同步</button>
+            </div>
+            <input type="range" id="s1" min="0" max="255" value="99">
+        </div>
+        <div class="slider-item">
+            <div class="slider-header">
+                <label id="lab2">G 绿</label>
+                <button class="sync-btn" id="syncBtn2" data-index="1" title="开启后，与其它开启同步的滑块联动">同步</button>
+            </div>
+            <input type="range" id="s2" min="0" max="255" value="149">
+        </div>
+        <div class="slider-item">
+            <div class="slider-header">
+                <label id="lab3">B 蓝</label>
+                <button class="sync-btn" id="syncBtn3" data-index="2" title="开启后，与其它开启同步的滑块联动">同步</button>
+            </div>
+            <input type="range" id="s3" min="0" max="255" value="255">
+        </div>
+
+        <div class="color-text" id="colorInfo"></div>
+        <div class="copy-buttons">
+            <button class="neumo-btn" id="copy1">复制当前</button>
+            <button class="neumo-btn" id="copy2">复制HEX</button>
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            const preview = document.getElementById('preview');
+            const colorInput = document.getElementById('colorInput');
+            const switchMode = document.getElementById('switchMode');
+            const lab1 = document.getElementById('lab1');
+            const lab2 = document.getElementById('lab2');
+            const lab3 = document.getElementById('lab3');
+            const s1 = document.getElementById('s1');
+            const s2 = document.getElementById('s2');
+            const s3 = document.getElementById('s3');
+            const colorInfo = document.getElementById('colorInfo');
+            const copy1 = document.getElementById('copy1');
+            const copy2 = document.getElementById('copy2');
+            const syncBtn1 = document.getElementById('syncBtn1');
+            const syncBtn2 = document.getElementById('syncBtn2');
+            const syncBtn3 = document.getElementById('syncBtn3');
+
+            const modes = ["HEX", "RGB", "HSL", "HSV"];
+            let modeIdx = 0;
+            let currentHex = "#6395ff";
+
+            let syncStates = [false, false, false];
+            let prevValues = [99, 149, 255];
+            let isUpdating = false;
+
+            const allSliders = [s1, s2, s3];
+            const allSyncBtns = [syncBtn1, syncBtn2, syncBtn3];
+
+            function toHex(c) {
+                let h = Number(c).toString(16);
+                return h.length === 1 ? '0' + h : h;
+            }
+
+            function hexToRgb(hex) {
+                let r = parseInt(hex.slice(1, 3), 16);
+                let g = parseInt(hex.slice(3, 5), 16);
+                let b = parseInt(hex.slice(5, 7), 16);
+                return [r, g, b];
+            }
+
+            function rgbToHsl(r, g, b) {
+                r /= 255; g /= 255; b /= 255;
+                let max = Math.max(r, g, b), min = Math.min(r, g, b);
+                let h, s, l = (max + min) / 2;
+                if (max === min) h = s = 0;
+                else {
+                    let d = max - min;
+                    s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+                    switch (max) {
+                        case r: h = ((g - b) / d + (g < b ? 6 : 0)) / 6; break;
+                        case g: h = ((b - r) / d + 2) / 6; break;
+                        case b: h = ((r - g) / d + 4) / 6; break;
+                    }
+                }
+                return [Math.round(h * 360), Math.round(s * 100), Math.round(l * 100)];
+            }
+
+            function hslToRgb(h, s, l) {
+                h /= 360; s /= 100; l /= 100;
+                let r, g, b;
+                if (s === 0) r = g = b = l;
+                else {
+                    let hue2rgb = (p, q, t) => {
+                        if (t < 0) t += 1;
+                        if (t > 1) t -= 1;
+                        if (t < 1/6) return p + (q - p) * 6 * t;
+                        if (t < 1/2) return q;
+                        if (t < 2/3) return p + (q - p) * (2/3 - t) * 6;
+                        return p;
+                    };
+                    let q = l < 0.5 ? l * (1 + s) : l + s - l * s;
+                    let p = 2 * l - q;
+                    r = hue2rgb(p, q, h + 1/3);
+                    g = hue2rgb(p, q, h);
+                    b = hue2rgb(p, q, h - 1/3);
+                }
+                return [Math.round(r * 255), Math.round(g * 255), Math.round(b * 255)];
+            }
+
+            function rgbToHsv(r, g, b) {
+                r /= 255; g /= 255; b /= 255;
+                let max = Math.max(r, g, b), min = Math.min(r, g, b);
+                let h, s, v = max;
+                let d = max - min;
+                s = max === 0 ? 0 : d / max;
+                if (max === min) {
+                    h = 0;
+                } else {
+                    switch (max) {
+                        case r: h = (g - b) / d + (g < b ? 6 : 0); break;
+                        case g: h = (b - r) / d + 2; break;
+                        case b: h = (r - g) / d + 4; break;
+                    }
+                    h /= 6;
+                }
+                return [Math.round(h * 360), Math.round(s * 100), Math.round(v * 100)];
+            }
+
+            function hsvToRgb(h, s, v) {
+                h /= 360; s /= 100; v /= 100;
+                let r, g, b;
+                let i = Math.floor(h * 6);
+                let f = h * 6 - i;
+                let p = v * (1 - s);
+                let q = v * (1 - f * s);
+                let t = v * (1 - (1 - f) * s);
+                switch (i % 6) {
+                    case 0: r = v, g = t, b = p; break;
+                    case 1: r = q, g = v, b = p; break;
+                    case 2: r = p, g = v, b = t; break;
+                    case 3: r = p, g = q, b = v; break;
+                    case 4: r = t, g = p, b = v; break;
+                    case 5: r = v, g = p, b = q; break;
+                }
+                return [Math.round(r * 255), Math.round(g * 255), Math.round(b * 255)];
+            }
+
+            function getColorFromSliders() {
+                let m = modes[modeIdx];
+                let r, g, b;
+                if (m === "HEX" || m === "RGB") {
+                    r = +s1.value;
+                    g = +s2.value;
+                    b = +s3.value;
+                } else if (m === "HSL") {
+                    let h = +s1.value, sl = +s2.value, l = +s3.value;
+                    [r, g, b] = hslToRgb(h, sl, l);
+                } else if (m === "HSV") {
+                    let h = +s1.value, s = +s2.value, v = +s3.value;
+                    [r, g, b] = hsvToRgb(h, s, v);
+                }
+                return '#' + toHex(r) + toHex(g) + toHex(b);
+            }
+
+            function updateDisplayFromSliders() {
+                let hex = getColorFromSliders();
+                currentHex = hex;
+                preview.style.background = hex;
+
+                // 固定显示大写HEX
+                colorInfo.innerText = hex.toUpperCase();
+
+                let m = modes[modeIdx];
+                if (m === "HEX") {
+                    colorInput.value = hex.slice(1).toUpperCase();
+                } else if (m === "RGB") {
+                    let r = +s1.value, g = +s2.value, b = +s3.value;
+                    colorInput.value = `${r} ${g} ${b}`;
+                } else if (m === "HSL") {
+                    let h = +s1.value, sl = +s2.value, l = +s3.value;
+                    colorInput.value = `${h} ${sl} ${l}`;
+                } else if (m === "HSV") {
+                    let h = +s1.value, s = +s2.value, v = +s3.value;
+                    colorInput.value = `${h} ${s} ${v}`;
+                }
+            }
+
+            function updateByHex(hex) {
+                currentHex = hex.toLowerCase();
+                let [r, g, b] = hexToRgb(currentHex);
+                let [hslH, hslS, hslL] = rgbToHsl(r, g, b);
+                let [hsvH, hsvS, hsvV] = rgbToHsv(r, g, b);
+
+                preview.style.background = currentHex;
+
+                // 固定显示大写HEX
+                colorInfo.innerText = currentHex.toUpperCase();
+
+                let nowMode = modes[modeIdx];
+                switchMode.textContent = nowMode;
+
+                if (nowMode === "HEX") {
+                    lab1.innerText = "R 红";
+                    lab2.innerText = "G 绿";
+                    lab3.innerText = "B 蓝";
+                    s1.max = 255; s2.max = 255; s3.max = 255;
+                    s1.value = r; s2.value = g; s3.value = b;
+                    colorInput.value = currentHex.slice(1).toUpperCase();
+                    colorInput.placeholder = "6位十六进制";
+                    prevValues = [r, g, b];
+                } else if (nowMode === "RGB") {
+                    lab1.innerText = "R 红";
+                    lab2.innerText = "G 绿";
+                    lab3.innerText = "B 蓝";
+                    s1.max = 255; s2.max = 255; s3.max = 255;
+                    s1.value = r; s2.value = g; s3.value = b;
+                    colorInput.value = `${r} ${g} ${b}`;
+                    colorInput.placeholder = "R G B 空格分隔";
+                    prevValues = [r, g, b];
+                } else if (nowMode === "HSL") {
+                    lab1.innerText = "H 色相";
+                    lab2.innerText = "S 饱和度";
+                    lab3.innerText = "L 亮度";
+                    s1.max = 360; s2.max = 100; s3.max = 100;
+                    s1.value = hslH; s2.value = hslS; s3.value = hslL;
+                    colorInput.value = `${hslH} ${hslS} ${hslL}`;
+                    colorInput.placeholder = "H S L 空格分隔";
+                    prevValues = [hslH, hslS, hslL];
+                } else if (nowMode === "HSV") {
+                    lab1.innerText = "H 色相";
+                    lab2.innerText = "S 饱和度";
+                    lab3.innerText = "V 明度";
+                    s1.max = 360; s2.max = 100; s3.max = 100;
+                    s1.value = hsvH; s2.value = hsvS; s3.value = hsvV;
+                    colorInput.value = `${hsvH} ${hsvS} ${hsvV}`;
+                    colorInput.placeholder = "H S V 空格分隔";
+                    prevValues = [hsvH, hsvS, hsvV];
+                }
+            }
+
+            function onSliderChange(e) {
+                if (isUpdating) return;
+                isUpdating = true;
+
+                let idx;
+                if (e.target === s1) idx = 0;
+                else if (e.target === s2) idx = 1;
+                else idx = 2;
+
+                let newVal = +e.target.value;
+                let oldVal = prevValues[idx];
+                let delta = newVal - oldVal;
+
+                let syncGroup = [];
+                for (let i = 0; i < 3; i++) {
+                    if (syncStates[i]) syncGroup.push(i);
+                }
+
+                if (syncGroup.includes(idx) && syncGroup.length >= 2) {
+                    let maxNegDelta = -Infinity;
+                    let maxPosDelta = Infinity;
+
+                    for (let i of syncGroup) {
+                        let cur = prevValues[i];
+                        let min = +allSliders[i].min;
+                        let max = +allSliders[i].max;
+                        maxNegDelta = Math.max(maxNegDelta, min - cur);
+                        maxPosDelta = Math.min(maxPosDelta, max - cur);
+                    }
+
+                    if (delta < 0) {
+                        delta = Math.max(delta, maxNegDelta);
+                    } else if (delta > 0) {
+                        delta = Math.min(delta, maxPosDelta);
+                    }
+
+                    for (let i of syncGroup) {
+                        let newV = prevValues[i] + delta;
+                        newV = Math.round(newV);
+                        newV = Math.max(+allSliders[i].min, Math.min(+allSliders[i].max, newV));
+                        prevValues[i] = newV;
+                        allSliders[i].value = newV;
+                    }
+                } else {
+                    prevValues[idx] = newVal;
+                }
+
+                updateDisplayFromSliders();
+                isUpdating = false;
+            }
+
+            function onSyncBtnClick(e) {
+                let idx = +e.currentTarget.dataset.index;
+                syncStates[idx] = !syncStates[idx];
+
+                if (syncStates[idx]) {
+                    allSyncBtns[idx].classList.add('active');
+                    allSyncBtns[idx].title = '已开启联动 · 点击关闭';
+                } else {
+                    allSyncBtns[idx].classList.remove('active');
+                    allSyncBtns[idx].title = '开启后，与其它开启同步的滑块联动';
+                }
+            }
+
+            syncBtn1.addEventListener('click', onSyncBtnClick);
+            syncBtn2.addEventListener('click', onSyncBtnClick);
+            syncBtn3.addEventListener('click', onSyncBtnClick);
+
+            switchMode.addEventListener('click', () => {
+                modeIdx = (modeIdx + 1) % modes.length;
+                updateByHex(currentHex);
+            });
+
+            colorInput.addEventListener('input', function() {
+                let val = this.value.trim();
+                let m = modes[modeIdx];
+                if (m === "HEX") {
+                    if (val.length === 6 && /^[0-9a-fA-F]{6}$/.test(val)) {
+                        updateByHex("#" + val.toLowerCase());
+                    }
+                } else {
+                    let arr = val.split(/\s+/).filter(Boolean);
+                    if (arr.length < 3) return;
+                    let n1 = +arr[0], n2 = +arr[1], n3 = +arr[2];
+                    if (isNaN(n1) || isNaN(n2) || isNaN(n3)) return;
+                    if (m === "RGB") {
+                        n1 = Math.max(0, Math.min(255, Math.round(n1)));
+                        n2 = Math.max(0, Math.min(255, Math.round(n2)));
+                        n3 = Math.max(0, Math.min(255, Math.round(n3)));
+                        updateByHex("#" + toHex(n1) + toHex(n2) + toHex(n3));
+                    } else if (m === "HSL") {
+                        n1 = Math.max(0, Math.min(360, Math.round(n1)));
+                        n2 = Math.max(0, Math.min(100, Math.round(n2)));
+                        n3 = Math.max(0, Math.min(100, Math.round(n3)));
+                        let [r, g, b] = hslToRgb(n1, n2, n3);
+                        updateByHex("#" + toHex(r) + toHex(g) + toHex(b));
+                    } else if (m === "HSV") {
+                        n1 = Math.max(0, Math.min(360, Math.round(n1)));
+                        n2 = Math.max(0, Math.min(100, Math.round(n2)));
+                        n3 = Math.max(0, Math.min(100, Math.round(n3)));
+                        let [r, g, b] = hsvToRgb(n1, n2, n3);
+                        updateByHex("#" + toHex(r) + toHex(g) + toHex(b));
+                    }
+                }
+            });
+
+            function showCopyFeedback(btn) {
+                let originalText = btn.textContent;
+                btn.textContent = '✓ 已复制';
+                btn.style.color = '#4a80e5';
+                setTimeout(() => {
+                    btn.textContent = originalText;
+                    btn.style.color = '#555';
+                }, 1200);
+            }
+
+            copy1.addEventListener('click', () => {
+                // 复制当前固定显示的HEX值
+                navigator.clipboard.writeText(colorInfo.innerText).then(() => {
+                    showCopyFeedback(copy1);
+                }).catch(() => {
+                    alert("已复制：" + colorInfo.innerText);
+                });
+            });
+            copy2.addEventListener('click', () => {
+                const hexUpper = currentHex.toUpperCase();
+                navigator.clipboard.writeText(hexUpper).then(() => {
+                    showCopyFeedback(copy2);
+                }).catch(() => {
+                    alert("已复制：" + hexUpper);
+                });
+            });
+
+            s1.addEventListener('input', onSliderChange);
+            s2.addEventListener('input', onSliderChange);
+            s3.addEventListener('input', onSliderChange);
+
+            updateByHex(currentHex);
+            allSyncBtns.forEach((btn, i) => {
+                if (syncStates[i]) btn.classList.add('active');
+                else btn.classList.remove('active');
+            });
+        })();
+    </script>
+</body>
+</html>
